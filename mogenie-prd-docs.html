@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoGenie PRD Docs</title>
+<style>
+/* ── Variables ── */
+:root {
+  --pink: #E5007A;
+  --pink-light: #fce7f3;
+  --pink-mid: #fbcfe8;
+  --sidebar-w: 240px;
+  --toc-w: 240px;
+  --content-max: 820px;
+  --text: #1a1a2e;
+  --text-2: #6b7280;
+  --border: #e8eaf0;
+  --bg: #ffffff;
+}
+
+/* ── Reset ── */
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0 }
+html { font-size:14px; scroll-behavior:smooth }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Left sidebar ── */
+.sidebar-left {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.sidebar-logo {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo .product {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sidebar-logo .product::before {
+  content: '';
+  display: inline-block;
+  width: 20px; height: 20px;
+  background: var(--pink);
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.sidebar-logo .sub {
+  font-size: 11px;
+  color: var(--text-2);
+  margin-top: 3px;
+  padding-left: 28px;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9ca3af;
+  padding: 20px 20px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #4b5563;
+  transition: color .15s, background .15s;
+  user-select: none;
+  border-left: 2px solid transparent;
+}
+.nav-item:hover { color: var(--pink); background: #fdf2f8; }
+.nav-item.active {
+  color: var(--pink);
+  font-weight: 600;
+  border-left-color: var(--pink);
+  background: var(--pink-light);
+}
+.nav-item.disabled { color: #c4c9d4; cursor: default; pointer-events: none; }
+.badge {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.nav-item.active .badge { background: var(--pink-mid); color: var(--pink); }
+.nav-item.disabled .badge, .badge.soon { background: #f3f4f6; color: #d1d5db; }
+
+/* ── Center wrapper ── */
+.center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 32px;
+}
+
+/* ── Main content ── */
+.main-content {
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 52px 0 80px;
+  min-width: 0;
+}
+
+/* ── Section divider between PRDs ── */
+.prd-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 80px 0 72px;
+  color: #d1d5db;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.prd-section-divider::before,
+.prd-section-divider::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+}
+
+/* ── Typography ── */
+.main-content h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f0f23;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  letter-spacing: -.5px;
+}
+.main-content .meta {
+  color: var(--text-2);
+  font-size: 12px;
+  margin: 6px 0 32px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.main-content h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #111;
+  margin: 48px 0 14px;
+  padding: 0 0 10px;
+  border-bottom: 2px solid var(--pink-mid);
+}
+.main-content h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e1b2e;
+  margin: 32px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.main-content h3::before {
+  content: '';
+  display: inline-block;
+  width: 3px; height: 15px;
+  background: var(--pink);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.main-content h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pink);
+  margin: 22px 0 8px;
+}
+.main-content p { margin: 10px 0; color: #374151; }
+.main-content hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+.main-content blockquote {
+  background: #fff9f0;
+  border-left: 4px solid #f59e0b;
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+.main-content blockquote p { color: #78350f; margin: 3px 0; font-size: 13px; }
+.main-content ul, .main-content ol { padding-left: 22px; margin: 10px 0; }
+.main-content li { margin: 5px 0; color: #374151; }
+.main-content strong { color: #111827; font-weight: 600; }
+.main-content em { color: var(--text-2); }
+.main-content code {
+  background: #fdf2f8;
+  color: var(--pink);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: "SF Mono", Monaco, Consolas, monospace;
+}
+
+/* ── Tables ── */
+.main-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 24px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.main-content th {
+  background: #fdf2f8;
+  color: #9d0057;
+  font-weight: 700;
+  padding: 11px 14px;
+  border-bottom: 2px solid var(--pink-mid);
+  text-align: left;
+}
+.main-content td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f5f5f8;
+  vertical-align: top;
+  color: #374151;
+}
+.main-content tr:last-child td { border-bottom: none; }
+.main-content tr:hover td { background: #fdf9fc; }
+
+/* ── Images ── */
+.main-content img {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 18px 0;
+  display: block;
+  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+}
+.img-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #fdf2f8;
+  border: 2px dashed var(--pink-mid);
+  border-radius: 10px;
+  padding: 36px 20px;
+  margin: 18px 0;
+  color: #c4b5c0;
+}
+.ph-icon { font-size: 30px; }
+.ph-name {
+  font-size: 11px;
+  font-family: "SF Mono", monospace;
+  background: #fff;
+  padding: 3px 9px;
+  border-radius: 4px;
+  color: #b8a0b0;
+  border: 1px solid var(--pink-mid);
+}
+
+/* ── Right TOC ── */
+.sidebar-right {
+  width: var(--toc-w);
+  min-width: var(--toc-w);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  padding: 52px 20px 32px 24px;
+  border-left: 1px solid var(--border);
+  background: #fff;
+}
+.toc-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: #9ca3af;
+  margin-bottom: 14px;
+}
+.toc-list { list-style: none; }
+.toc-link {
+  display: block;
+  padding: 5px 0 5px 12px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  line-height: 1.45;
+  transition: color .15s, border-color .15s;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toc-link:hover { color: var(--pink); border-left-color: var(--pink-mid); }
+.toc-link.active { color: var(--pink); border-left-color: var(--pink); font-weight: 600; }
+.toc-link.level-3 { padding-left: 22px; font-size: 12px; color: #9ca3af; }
+.toc-link.level-3.active { color: var(--pink); }
+.toc-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #d1d5db;
+  padding: 16px 0 4px 12px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .sidebar-right { display: none; }
+}
+@media (max-width: 860px) {
+  .sidebar-left { display: none; }
+  .center { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT SIDEBAR -->
+<aside class="sidebar-left">
+  <div class="sidebar-logo">
+    <div class="product">MoGenie Docs</div>
+    <div class="sub">PRD Library</div>
+  </div>
+  <div class="nav-section-label">Tính năng</div>
+  <div class="nav-item" data-target="action-log-prd">Action Log<span class="badge">v0.4</span></div>
+  <div class="nav-item" data-target="rollout-prd">Rollout by MoGenie<span class="badge">v0.3</span></div>
+  <div class="nav-item" data-target="permission-control-prd">Permission Control<span class="badge">v0.9</span></div>
+  <div class="nav-item" data-target="permission-metric">Permission Metric<span class="badge">ref</span></div>
+  <div class="nav-item disabled">Bot Versioning<span class="badge soon">soon</span></div>
+</aside>
+
+<!-- CENTER -->
+<div class="center">
+  <main class="main-content" id="main-content">
+
+    <!-- ══════════════════════════════════════════════════
+         ACTION LOG PRD
+    ══════════════════════════════════════════════════ -->
+    <h1 id="action-log-prd">Action Log — PRD</h1>
+<blockquote>
+<p>Version: v0.4<br />
+Last updated: 10/02/2026<br />
+📁 ~/Documents/Claude/projects/mogenie/prd/action-log-prd/</p>
+</blockquote>
+<hr />
+<h2 id="al-document-versions">Document Versions</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Author</th>
+<th>Ngày</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.1</td>
+<td>TRAN BINH PHUONG</td>
+<td>03/01/2026</td>
+<td>Create document</td>
+</tr>
+<tr>
+<td>v0.2</td>
+<td>TRAN BINH PHUONG</td>
+<td>08/01/2026</td>
+<td>Thêm "Phạm vi tính năng": Áp dụng cho cả MoGenie của MoMo. Update design tại "màn hình danh sách": Sửa thành cột "Action" và đưa toàn bộ action về đây. Update design tại "toàn bộ popup detail": Để đồng nhất với update mới màn hình danh sách. Thêm nội dung cho "Knowledge Base": Type và Method cố định cho từng loại KB. Thêm design và nội dung cho "màn hình filter" khi đã apply các giá trị filter</td>
+</tr>
+<tr>
+<td>v0.3</td>
+<td>TRAN BINH PHUONG</td>
+<td>13/01/2026</td>
+<td>Chuyển cách gọi "tính năng Playground" → "Tính năng Bot Version". Chuyển Trigger ghi nhận Log từ "15s kể từ lần Auto Save cuối cùng" → Ngay lập tức khi Auto Save thành công. Chuyển lưu "LLM Provider" → Lưu "Provider Pool". <em>(CR ngày 09/01 đã được confirm trong group)</em></td>
+</tr>
+<tr>
+<td>v0.4</td>
+<td>TRAN BINH PHUONG</td>
+<td>10/02/2026</td>
+<td>Cập nhật thêm: Knowledge Base — Index</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="al-1-overview">1. Overview</h2>
+<h3 id="al-11-objective">1.1 Objective</h3>
+<p>Action Log là tính năng ghi lại các hành động của Admin tác động lên các đối tượng được quản lý trong hệ thống. Mục đích là hỗ trợ việc quản lý và theo dõi các thay đổi trong hệ thống.</p>
+<h3 id="al-12-pham-vi-scope">1.2 Phạm vi (Scope)</h3>
+<table>
+<thead>
+<tr>
+<th>Tính năng</th>
+<th>Detail bên trong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bot</td>
+<td>Tạo và quản lý từng Bot, Bot Version, Conversation Log</td>
+</tr>
+<tr>
+<td>Knowledge Base</td>
+<td>Knowledge Base, Folder, File</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Áp dụng cho <strong>Admin</strong> và <strong>Super Admin</strong>. Áp dụng cho cả <strong>MoGenie (MoMo)</strong> và <strong>TPBank</strong>.</p>
+<h3 id="al-13-accessibility">1.3 Accessibility</h3>
+<table>
+<thead>
+<tr>
+<th>Tính năng</th>
+<th>Super Admin</th>
+<th>Admin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xem Action Log</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="al-2-requirement">2. Requirement</h2>
+<h3 id="al-21-danh-sach-tong-quan">2.1 Danh sách tổng quan</h3>
+<h4 id="al-211">2.1.1 Danh sách tổng quan</h4>
+<p><img alt="Màn hình danh sách Action Log" src="action-log-prd/assets/action-log-main-list-overview.png" onerror="this.parentNode.replaceChild(makePH('action-log-prd/assets/action-log-main-list-overview.png'),this)" /></p>
+<p><strong>Các cột hiển thị trong danh sách:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cột</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Action Log ID</td>
+<td>Mã ID unique được tự động sinh ra với format UUID</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>Thông tin user thực hiện với format email theo từng hệ thống. Ví dụ: MoMo: <code>phuong.tran@mservice.com</code> / TPBank: <code>phuongtb@tpb.com.vn</code></td>
+</tr>
+<tr>
+<td>Action</td>
+<td>Loại action mà user thực hiện: <strong>Create/Add</strong> (tạo mới / thêm đối tượng), <strong>Update</strong> (thay đổi trạng thái/cấu hình/nội dung), <strong>Delete</strong> (xóa / làm không khả dụng), <strong>Export</strong> (trích xuất dữ liệu ra file)</td>
+</tr>
+<tr>
+<td>Event</td>
+<td>Ghi lại chi tiết nội dung của action</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>Hiển thị tên của Project — cấp cha chứa Feature</td>
+</tr>
+<tr>
+<td>Feature</td>
+<td>Hiển thị tên của Feature thuộc Project tương ứng, giúp xác định Feature đang nằm trong Project nào</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Hiển thị thời gian được ghi lại log. Format: <code>hh:mm, dd-mm-yyyy</code></td>
+</tr>
+<tr>
+<td>Action (buttons)</td>
+<td>Hiển thị 2 button: <strong>"View detail"</strong> → hiển thị popup detail / <strong>"Entity Link"</strong> → mở tab mới và điều hướng tới màn hình chi tiết của entity tương ứng</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Điều kiện ghi nhận thành công:</strong> Một Action Log được ghi nhận khi action đó được ghi nhận vào DB thành công.</p>
+</blockquote>
+<h4 id="al-212-filter">2.1.2 Filter</h4>
+<p><img alt="Filter panel của Action Log" src="action-log-prd/assets/action-log-filter-panel.png" onerror="this.parentNode.replaceChild(makePH('action-log-prd/assets/action-log-filter-panel.png'),this)" /></p>
+<p><strong>Mô tả từng filter:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Validation rule</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search</td>
+<td>Loại: text input. Tối đa: 256 ký tự</td>
+<td>Thanh tìm kiếm. Search semantics: Fuzzy Contains Search (search theo từng từ, bỏ dấu, không phân biệt hoa/thường, dò "chứa" trong mọi text)</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>Loại: dropdown. Multiple choice. Default: All</td>
+<td>Chọn từ danh sách Account có trong hệ thống</td>
+</tr>
+<tr>
+<td>Action Type</td>
+<td>Loại: dropdown. Multiple choice. Default: All</td>
+<td>Chọn từ danh sách action (Create / Update / Delete / Export)</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>Loại: dropdown. Multiple choice. Default: All</td>
+<td>Chọn từ danh sách Project có trong hệ thống</td>
+</tr>
+<tr>
+<td>Feature</td>
+<td>Loại: dropdown. Multiple choice. Default: All</td>
+<td>Chọn từ danh sách Feature có trong hệ thống</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Loại: date range picker. Default: All. Max: <strong>90 ngày</strong></td>
+<td>Giới hạn Time Range Picker max 90 ngày. Mặc định hiển thị All time khi không filter. Tại màn hình danh sách → luôn hiển thị số item full đủ 1 màn hình</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sau khi người dùng áp dụng filter:</strong></p>
+<ul>
+<li>Hệ thống hiển thị trạng thái filter đang hoạt động</li>
+<li>Các item filter được highlight (UI màu hồng)</li>
+<li>Hiển thị số lượng field đang được filter</li>
+<li>Danh sách dữ liệu được cập nhật — chỉ hiển thị các bản ghi thỏa mãn toàn bộ điều kiện filter đã chọn</li>
+</ul>
+<hr />
+<h3 id="al-22-bot">2.2 Action Log — Tính năng Bot</h3>
+<h4 id="al-221-create">2.2.1 ✅ Create</h4>
+<p><img alt="Action Log Bot - Create" src="action-log-prd/assets/action-log-bot-create.png" onerror="this.parentNode.replaceChild(makePH('action-log-prd/assets/action-log-bot-create.png'),this)" /></p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Hiển thị tại cột "Event" ở danh sách</th>
+<th>Hiển thị tại Popup</th>
+<th>Trigger ghi nhận Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bot</td>
+<td>Create <code>[Bot name]</code></td>
+<td>1. Name 2. Description</td>
+<td>User click btn "Create"</td>
+</tr>
+<tr>
+<td>Bot Version</td>
+<td>Create <code>[Bot name + Version code]</code></td>
+<td>1. Prompt 2. Provider Pool</td>
+<td>Ngay lập tức khi Auto Save thành công</td>
+</tr>
+</tbody>
+</table>
+<h4 id="al-222-update">2.2.2 ✏️ Update</h4>
+<p><img alt="Action Log Bot - Update" src="action-log-prd/assets/action-log-bot-update.png" onerror="this.parentNode.replaceChild(makePH('action-log-prd/assets/action-log-bot-update.png'),this)" /></p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Hiển thị tại cột "Event" ở danh sách</th>
+<th>Hiển thị tại Popup</th>
+<th>Trigger ghi nhận Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bot</td>
+<td>Update <code>[Bot name]</code></td>
+<td>1. Name 2. Description</td>
+<td>User click btn "Save"</td>
+</tr>
+<tr>
+<td>Bot Version</td>
+<td>Update <code>[Bot name + Version code]</code></td>
+<td>1. Prompt 2. Provider Pool</td>
+<td>Ngay lập tức khi Auto Save thành công</td>
+</tr>
+</tbody>
+</table>
+<h4 id="al-223-export">2.2.3 ↗️ Export</h4>
+<p><img alt="Action Log Bot - Export" src="action-log-prd/assets/action-log-bot-export.png" onerror="this.parentNode.replaceChild(makePH('action-log-prd/assets/action-log-bot-export.png'),this)" /></p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Hiển thị tại cột "Event" ở danh sách</th>
+<th>Hiển thị tại Popup</th>
+<th>Trigger ghi nhận Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conversation Logs</td>
+<td>Export <code>[Bot name]</code></td>
+<td><strong>1. Filter Value:</strong> Search / Note / Tags / Criteria / Document / Time range <strong>2. Result:</strong> Number of exported conversations</td>
+<td>User click btn "Export Conversation"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="al-23-kb">2.3 Action Log — Tính năng Knowledge Base</h3>
+<h4 id="al-231-create">2.3.1 ✅ Create</h4>
+<p><img alt="Action Log KB - Create" src="action-log-prd/assets/action-log-kb-create.png" onerror="this.parentNode.replaceChild(makePH('action-log-prd/assets/action-log-kb-create.png'),this)" /></p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Hiển thị tại cột "Event" ở danh sách</th>
+<th>Hiển thị tại Popup</th>
+<th>Trigger ghi nhận Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge Base</td>
+<td>Create <code>[Tên KB]</code></td>
+<td>Luôn hiển thị: Type = Knowledge Base, *** 1. Name 2. Description</td>
+<td>User click btn "Create"</td>
+</tr>
+<tr>
+<td>Folder</td>
+<td>Create <code>[Tên Folder]</code></td>
+<td>Luôn hiển thị: Type = Folder, *** 1. Name 2. Description</td>
+<td>User click btn "Create"</td>
+</tr>
+<tr>
+<td>File</td>
+<td>Create <code>[Tên File]</code></td>
+<td>Luôn hiển thị: Type = File, Method = Created in system / Uploaded <em>(để phân biệt file được tạo trực tiếp hoặc được upload lên)</em>, *** 1. Name 2. Description 3. Document Content <em>(không áp dụng cho Upload)</em> 4. Custom searchable <em>(không áp dụng cho Upload)</em></td>
+<td>User click btn "Save"</td>
+</tr>
+</tbody>
+</table>
+<h4 id="al-232-update">2.3.2 ✏️ Update</h4>
+<p><img alt="Action Log KB - Update" src="action-log-prd/assets/action-log-kb-update.png" onerror="this.parentNode.replaceChild(makePH('action-log-prd/assets/action-log-kb-update.png'),this)" /></p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Hiển thị tại cột "Event" ở danh sách</th>
+<th>Hiển thị tại Popup</th>
+<th>Trigger ghi nhận Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge Base</td>
+<td>Update <code>[Tên KB]</code></td>
+<td>Luôn hiển thị: Type = Knowledge Base, *** 1. Name 2. Description</td>
+<td>User click btn "Save"</td>
+</tr>
+<tr>
+<td>Folder</td>
+<td>Update <code>[Tên Folder]</code></td>
+<td>Luôn hiển thị: Type = Folder, *** 1. Name 2. Description 3. Location <em>(khi user di chuyển Folder)</em></td>
+<td>User click btn "Save"</td>
+</tr>
+<tr>
+<td>File</td>
+<td>Update <code>[Tên File]</code></td>
+<td>Luôn hiển thị: Type = File, Method = Created in system / Uploaded <em>(để phân biệt file được tạo trực tiếp hoặc được upload lên)</em>, *** 1. Name 2. Description 3. Document Content <em>(không áp dụng cho Upload)</em> 4. Custom searchable <em>(không áp dụng cho Upload)</em> 5. Location <em>(khi user di chuyển File)</em></td>
+<td>User click btn "Save"</td>
+</tr>
+</tbody>
+</table>
+<h4 id="al-233-delete">2.3.3 ❌ Delete</h4>
+<p><img alt="Action Log KB - Delete" src="action-log-prd/assets/action-log-kb-delete.png" onerror="this.parentNode.replaceChild(makePH('action-log-prd/assets/action-log-kb-delete.png'),this)" /></p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Hiển thị tại cột "Event" ở danh sách</th>
+<th>Hiển thị tại Popup</th>
+<th>Trigger ghi nhận Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge Base</td>
+<td>Delete <code>[Tên KB]</code></td>
+<td>Luôn hiển thị: Type = Knowledge Base, *** Hiển thị các fields gần nhất trước khi bị xóa</td>
+<td>User click btn "Delete" tại popup Confirm</td>
+</tr>
+<tr>
+<td>Folder</td>
+<td>Delete <code>[Tên Folder]</code></td>
+<td>Luôn hiển thị: Type = Folder, *** Hiển thị các fields gần nhất trước khi bị xóa</td>
+<td>User click btn "Delete" tại popup Confirm</td>
+</tr>
+<tr>
+<td>File</td>
+<td>Delete <code>[Tên File]</code></td>
+<td>Luôn hiển thị: Type = File, Method = Created in system / Uploaded <em>(để phân biệt file được tạo trực tiếp hoặc được upload lên)</em>, *** Hiển thị các fields gần nhất trước khi bị xóa</td>
+<td>User click btn "Delete" tại popup Confirm</td>
+</tr>
+</tbody>
+</table>
+<h4 id="al-234-index">2.3.4 📌 Index</h4>
+<p><img alt="Action Log KB - Index" src="action-log-prd/assets/action-log-kb-index.png" onerror="this.parentNode.replaceChild(makePH('action-log-prd/assets/action-log-kb-index.png'),this)" /></p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Hiển thị tại cột "Event" ở danh sách</th>
+<th>Hiển thị tại Popup</th>
+<th>Trigger ghi nhận Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge Base</td>
+<td>Index <code>[Tên KB]</code></td>
+<td>Luôn hiển thị: Type = Knowledge Base, *** 1. Name</td>
+<td>User click btn "Proceed" tại popup Confirm</td>
+</tr>
+<tr>
+<td>Folder</td>
+<td>Index <code>[Tên Folder]</code></td>
+<td>Luôn hiển thị: Type = Folder, *** 1. Name</td>
+<td>User click btn "Proceed" tại popup Confirm</td>
+</tr>
+<tr>
+<td>File</td>
+<td>Index <code>[Tên File]</code></td>
+<td>Luôn hiển thị: Type = File, Method = Created in system / Uploaded <em>(để phân biệt file được tạo trực tiếp hoặc được upload lên)</em>, *** 1. Name</td>
+<td>User click btn "Proceed" tại popup Confirm</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="al-24-accessibility">2.4 Action Log — Tính năng Accessibility</h3>
+<p><img alt="Action Log Accessibility - Main view" src="action-log-prd/assets/action-log-accessibility-main.png" onerror="this.parentNode.replaceChild(makePH('action-log-prd/assets/action-log-accessibility-main.png'),this)" /></p>
+<p><strong>Đặc điểm:</strong></p>
+<ul>
+<li>Không có popup view detail</li>
+<li>Khi click "Entity link" → Hệ thống mở một tab mới và điều hướng tới màn hình của tính năng Accessibility</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Hiển thị tại cột "Event" ở danh sách</th>
+<th>Hiển thị trên Popup</th>
+<th>Trigger ghi nhận Log</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅ Add</td>
+<td>Add <code>[User email]</code> role <code>[User role]</code></td>
+<td>None</td>
+<td>User click btn "Add"</td>
+</tr>
+<tr>
+<td>✏️ Update</td>
+<td>Edit <code>[User email]</code> from role <code>[Old role]</code> to <code>[New role]</code></td>
+<td>None</td>
+<td>User click btn "Confirm" tại popup Confirm</td>
+</tr>
+<tr>
+<td>❌ Delete</td>
+<td>Delete <code>[User email]</code> role <code>[User role]</code></td>
+<td>None</td>
+<td>User click btn "Confirm" tại popup Confirm</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Nguồn gốc: Confluence — [dán link Confluence vào đây]</em></p>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION DIVIDER
+    ══════════════════════════════════════════════════ -->
+    <div class="prd-section-divider">Rollout by MoGenie</div>
+
+    <!-- ══════════════════════════════════════════════════
+         ROLLOUT BY MOGENIE PRD
+    ══════════════════════════════════════════════════ -->
+    <h1 id="rollout-prd">Bot Versioning — Rollout by MoGenie PRD</h1>
+<blockquote>
+<p>Version: v0.3<br />
+Last updated: 28/04/2026<br />
+📁 ~/Documents/Claude/projects/mogenie/prd/rollout-by-mogenie-prd/</p>
+</blockquote>
+<hr />
+<h2 id="rollout-doc-versions">Document Versions</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Author</th>
+<th>Ngày</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.1</td>
+<td>TRAN BINH PHUONG</td>
+<td>—</td>
+<td>Create document (phần trong PRD Bot Versioning tổng hợp)</td>
+</tr>
+<tr>
+<td>v0.2</td>
+<td>TRAN BINH PHUONG</td>
+<td>—</td>
+<td>Tách thành file riêng; bao gồm flow Rollout by MoGenie và Rollout by Janus</td>
+</tr>
+<tr>
+<td>v0.3</td>
+<td>TRAN BINH PHUONG</td>
+<td>28/04/2026</td>
+<td>Tách standalone Rollout by MoGenie; chuẩn hoá cấu trúc theo format PRD MoGenie; thêm Scope, Accessibility, Document Versions</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="rollout-1-overview">1. Overview</h2>
+<h3 id="rollout-11-objective">1.1 Objective</h3>
+<p>Rollout by MoGenie là tính năng cho phép Project Owner cấu hình và triển khai phân bổ traffic giữa các Version của một Bot. Mục đích là:</p>
+<ul>
+<li>Phân bổ % traffic cho <strong>tối đa 5 versions</strong> trong một lần rollout.</li>
+<li>Chia nhỏ version thành các segments (<strong>tối đa 3 segments/version</strong>) để kiểm soát traffic chi tiết hơn.</li>
+<li>Hỗ trợ canary release và gradual rollout — thử nghiệm an toàn trước khi triển khai toàn bộ.</li>
+<li>Rollback nhanh bằng cách thay đổi cấu hình rollout mà không cần re-deployment.</li>
+</ul>
+<h3 id="rollout-12-scope">1.2 Phạm vi (Scope)</h3>
+<table>
+<thead>
+<tr>
+<th>Thuộc tính</th>
+<th>Chi tiết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Áp dụng cho</strong></td>
+<td>MoGenie Platform — MoMo (Internal) và TPBank (Enterprise), và các khách hàng tiếp theo</td>
+</tr>
+<tr>
+<td><strong>Vị trí trong sản phẩm</strong></td>
+<td>Tab <strong>Rollout</strong> của Bot → Dropdown chọn <strong>"Rollout by MoGenie"</strong></td>
+</tr>
+<tr>
+<td><strong>Phân biệt với Janus</strong></td>
+<td>Max 5 versions trong rollout config (không có version default riêng). Rollout by Janus cho phép tối đa 6 phiên bản: 1 default + 5 rollout.</td>
+</tr>
+<tr>
+<td><strong>Figma design</strong></td>
+<td><a href="https://www.figma.com/design/QNujvRGgvaKFCHazdDUBcC/-MoGenie---Roll-out-Management?node-id=1197-17828&t=ngNMZtr1PPR3pOxZ-11" target="_blank">Mở Figma ↗</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="rollout-13-accessibility">1.3 Accessibility</h3>
+<table>
+<thead>
+<tr>
+<th>Tính năng</th>
+<th>Project Owner</th>
+<th>Editor</th>
+<th>Viewer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Xem màn hình Rollout</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Thêm / Xoá version khỏi Rollout Config</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Thay đổi % phân bổ (Change Portion)</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Split / Move / Remove Segment</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Thực hiện Rollout (bấm nút Rollout)</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="rollout-2-requirement">2. Requirement</h2>
+<h3 id="rollout-21-tong-quan-flow">2.1 Tổng quan flow</h3>
+<p><img alt="Tổng quan flow Rollout by MoGenie" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-overview-flow.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-overview-flow.png'),this)" /></p>
+<hr />
+<h3 id="rollout-22-cau-truc-man-hinh">2.2 Cấu trúc màn hình</h3>
+<p><img alt="Cấu trúc màn hình Rollout by MoGenie" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-screen-structure.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-screen-structure.png'),this)" /></p>
+<p>Màn hình <strong>Rollout by MoGenie</strong> gồm 2 section chính:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>[1] Rollout Config</strong></td>
+<td>Thanh bar hiển thị phân bổ traffic giữa các version/segment. Hỗ trợ drag &amp; drop, right-click context menu, kéo thả border để chỉnh %.</td>
+</tr>
+<tr>
+<td><strong>[2] List Version Table</strong></td>
+<td>Bảng danh sách tất cả các version của bot, kèm các action: Edit, Playground, Set default, Add to rollout.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Dropdown chuyển đổi</strong>: Góc trái trên có dropdown cho phép switch giữa <strong>"Rollout by MoGenie"</strong> và <strong>"Rollout by Janus"</strong>. Badge <strong>[Live]</strong> hiển thị bên cạnh tên rollout đang active.</p>
+<p><strong>Button Rollout</strong>: Góc phải trên, có 2 trạng thái:</p>
+<table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Điều kiện</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disabled</strong></td>
+<td>Chưa có version nào trong rollout config, hoặc vừa rollout thành công và chưa có thay đổi mới</td>
+</tr>
+<tr>
+<td><strong>Enabled</strong></td>
+<td>Có ít nhất 1 version trong rollout config hoặc có thay đổi so với lần rollout gần nhất</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="rollout-23-list-version-table">2.3 List Version Table</h3>
+<h4 id="rollout-231">2.3.1 Cấu trúc bảng</h4>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Mô tả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No</strong></td>
+<td>Số thứ tự</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>Tên version + badge version code (số + màu tương ứng nếu đang trong rollout config). Version default hiển thị tag <strong>[Default]</strong>. Hỗ trợ sort.</td>
+</tr>
+<tr>
+<td><strong>Live</strong></td>
+<td>Trạng thái live (icon ✅)</td>
+</tr>
+<tr>
+<td><strong>Date created</strong></td>
+<td>Ngày tạo version. Format: <code>dd-mm-yyyy</code>. Hỗ trợ sort.</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Mô tả version</td>
+</tr>
+<tr>
+<td><strong>Action</strong></td>
+<td>4 icon action (xem chi tiết bên dưới)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Search</strong>: Hiển thị ô search với placeholder <em>"Search for version"</em>. <strong>Lưu ý</strong>: Đây là placeholder UI, tính năng search chưa hoạt động trong phiên bản này.</p>
+<h4 id="rollout-232-action-icons">2.3.2 Action Icons</h4>
+<p><img alt="Action icons trong List Version Table" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-action-icons.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-action-icons.png'),this)" /></p>
+<table>
+<thead>
+<tr>
+<th>Tên (hiển thị khi hover)</th>
+<th>Hành vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Edit Version Info</strong></td>
+<td>Mở popup cho phép edit tên và description của version</td>
+</tr>
+<tr>
+<td><strong>View in Playground</strong></td>
+<td>Mở màn hình Playground của version đó trong tab mới</td>
+</tr>
+<tr>
+<td><strong>Set as Default Version</strong></td>
+<td>Đặt version làm default → version được đẩy lên đầu bảng, hiển thị tag <strong>[Default]</strong></td>
+</tr>
+<tr>
+<td><strong>Add to Rollout Config</strong></td>
+<td>Thêm version vào rollout config (vị trí phải ngoài cùng). <strong>Disabled khi</strong>: đã đủ 5 versions hoặc version đã có trong rollout</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="rollout-24-rollout-config">2.4 Rollout Config</h3>
+<h4 id="rollout-241-empty-state">2.4.1 Empty State</h4>
+<p><img alt="Empty state của Rollout Config" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-empty-state.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-empty-state.png'),this)" /></p>
+<p>Khi chưa có version nào trong rollout config:</p>
+<ul>
+<li>Hiển thị placeholder: <em>"Drag and drop version here to start rollout"</em></li>
+<li>Ghi chú: <em>"Max 5 versions"</em></li>
+</ul>
+<h4 id="rollout-242-co-data">2.4.2 Hiển thị khi có data</h4>
+<p><img alt="Rollout Config khi có data" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-config-with-data.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-config-with-data.png'),this)" /></p>
+<ul>
+<li>Thanh bar gồm 2 hàng: <strong>Versions</strong> (hàng trên) và <strong>Segments</strong> (hàng dưới).</li>
+<li>Mỗi version hiển thị 1 màu riêng, badge % phía trên.</li>
+<li>Thứ tự màu gắn theo thứ tự version được add vào: <strong>Tím → Xanh → Vàng → Xanh lá → Đỏ</strong>.</li>
+<li>Màu gắn theo version (không theo vị trí) — khi move version, màu giữ nguyên.</li>
+<li>Mỗi version mặc định có 1 segment (= chính version đó).</li>
+<li>Hint text: <em>"Drag and drop versions here to roll them out (max 5 versions)"</em></li>
+</ul>
+<h4 id="rollout-243-rule-phan-bo">2.4.3 Rule phân bổ %</h4>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Chi tiết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tổng %</strong></td>
+<td>Bắt buộc = 100%</td>
+</tr>
+<tr>
+<td><strong>Giá trị min</strong></td>
+<td>1% cho mỗi version/segment</td>
+</tr>
+<tr>
+<td><strong>Cách chia đều</strong></td>
+<td>Chia đều cho tất cả version/segment. Số dư dồn vào <strong>version/segment đầu tiên</strong> (vị trí trái nhất). VD: 3 versions → 34/33/33</td>
+</tr>
+<tr>
+<td><strong>Khi add version</strong></td>
+<td>Tất cả version chia lại đều</td>
+</tr>
+<tr>
+<td><strong>Khi remove version/segment</strong></td>
+<td>Các version/segment còn lại chia lại đều</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="rollout-25-action-version">2.5 Các action đối với Version (trên Rollout Config)</h3>
+<h4 id="rollout-251-add">2.5.1 Add Version</h4>
+<p><img alt="Kéo version từ List Version Table lên Rollout Config" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-add-version.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-add-version.png'),this)" /></p>
+<p>Có <strong>2 cách</strong>:</p>
+<ol>
+<li><strong>Drag &amp; Drop</strong>: Kéo version từ List Version table lên Rollout Config.
+<ul>
+<li>Khi giữ chuột: preview vị trí trên rollout config.</li>
+<li>Khi thả: version được add, % chia lại đều.</li>
+<li>Nếu rollout config đã có version, user có thể drop version mới vào bất kỳ vị trí nào tuỳ theo điểm thả chuột.</li>
+</ul>
+</li>
+<li><strong>Icon ➕ (Action column)</strong>: Click vào icon "Add to Rollout section" tại cột Action. Version được add vào <strong>vị trí phải ngoài cùng</strong>.</li>
+</ol>
+<p><strong>Khi đã đủ 5 versions (max):</strong></p>
+<p><img alt="Trạng thái khi đã đủ 5 versions" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-max-5-versions.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-max-5-versions.png'),this)" /></p>
+<table>
+<thead>
+<tr>
+<th>Cơ chế</th>
+<th>Hành vi khi đạt max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drag &amp; Drop</td>
+<td>Cursor chuyển thành 🚫, tag version chuyển màu xám, rollout section hiện màu xám → không thể drop</td>
+</tr>
+<tr>
+<td>Icon ➕</td>
+<td>Chuyển trạng thái <strong>disabled</strong></td>
+</tr>
+<tr>
+<td>Version đã có trong config</td>
+<td>Icon ➕ cũng <strong>disabled</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>Lưu ý quan trọng</strong>: Trong <strong>Rollout by MoGenie</strong>, giới hạn <strong>max 5 versions</strong> là tổng số version trong rollout config — <strong>không có version default</strong>. Điểm này khác với Rollout by Janus (tối đa 6 phiên bản: 1 default + 5 rollout).</p>
+</blockquote>
+<h4 id="rollout-252-change-portion">2.5.2 Change Portion</h4>
+<p><img alt="Thay đổi portion bằng cách kéo border" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-change-portion.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-change-portion.png'),this)" /></p>
+<ul>
+<li>Hover chuột vào <strong>border giữa 2 versions</strong> → cursor đổi thành resize.</li>
+<li>Kéo thả để điều chỉnh % của 2 version liền kề.</li>
+<li>Giá trị min: <strong>1%</strong>.</li>
+</ul>
+<h4 id="rollout-253-move-version">2.5.3 Move Version</h4>
+<p><img alt="Move version trên rollout config" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-move-version.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-move-version.png'),this)" /></p>
+<ul>
+<li>Click &amp; hold version trên rollout config → kéo đổi vị trí.</li>
+<li><strong>% giữ nguyên</strong>, chỉ thay đổi thứ tự hiển thị.</li>
+<li><strong>Màu giữ nguyên</strong> theo version.</li>
+</ul>
+<p><img alt="Trạng thái nhấn giữ và kéo" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-move-version-dragging.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-move-version-dragging.png'),this)" /></p>
+<h4 id="rollout-254-remove-version">2.5.4 Remove Version</h4>
+<p><img alt="Remove version qua right-click context menu" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-remove-version.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-remove-version.png'),this)" /></p>
+<ul>
+<li>Right-click vào version → context menu → chọn <strong>"Remove"</strong>.</li>
+<li>Xoá ngay, <strong>không có popup confirm</strong>.</li>
+<li>Sau khi xoá: các version/segment còn lại chia lại % đều nhau.</li>
+</ul>
+<hr />
+<h3 id="rollout-26-action-segment">2.6 Các action đối với Segment (trên Rollout Config)</h3>
+<h4 id="rollout-261-split">2.6.1 Split Version into Segments</h4>
+<p><img alt="Split version thành nhiều segments" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-split-segment.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-split-segment.png'),this)" /></p>
+<ul>
+<li>Right-click vào version hoặc segment → context menu → chọn <strong>"Split segment"</strong>.</li>
+<li>Mỗi lần split = chia đôi % của segment được chọn (thêm 1 segment).</li>
+<li>Segment mới chia đều % từ segment gốc (dư dồn vào segment đầu).</li>
+<li>Segment kế thừa màu của version (cùng màu).</li>
+<li>Giới hạn: <strong>tối đa 3 segments/version</strong>.</li>
+<li>Khi đạt max 3: option "Split segment" bị <strong>disabled</strong>, hover hiển thị tooltip: <em>"This version has reached the limit of 3 segments and cannot be split further"</em>.</li>
+</ul>
+<h4 id="rollout-262-change-portion-segment">2.6.2 Change Portion (Segment)</h4>
+<p><img alt="Change portion segment" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-change-portion-segment.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-change-portion-segment.png'),this)" /></p>
+<ul>
+<li>Cùng cơ chế với Change Portion của Version.</li>
+<li>Hover border giữa 2 segments → kéo thả điều chỉnh %.</li>
+<li><strong>Có thể kéo border giữa segment của 2 version khác nhau</strong> (không giới hạn trong cùng 1 version).</li>
+<li>Giá trị min: <strong>1%</strong>.</li>
+</ul>
+<h4 id="rollout-263-move-segment">2.6.3 Move Segment</h4>
+<p><img alt="Move segment" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-move-segment.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-move-segment.png'),this)" /></p>
+<ul>
+<li>Click &amp; hold segment → kéo đổi vị trí.</li>
+<li>Di chuyển <strong>tự do trên toàn bộ rollout config</strong> (không giới hạn trong cùng version).</li>
+<li><strong>% giữ nguyên</strong>.</li>
+</ul>
+<h4 id="rollout-264-remove-segment">2.6.4 Remove Segment</h4>
+<p><img alt="Remove segment qua right-click context menu" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-remove-segment.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-remove-segment.png'),this)" /></p>
+<ul>
+<li>Right-click vào segment → context menu → chọn <strong>"Remove"</strong>.</li>
+<li>Xoá ngay, <strong>không có popup confirm</strong>.</li>
+<li>Sau khi xoá: các version/segment còn lại chia lại % đều nhau.</li>
+</ul>
+<hr />
+<h3 id="rollout-27-button-rollout">2.7 Button Rollout &amp; Popups</h3>
+<p><img alt="Vị trí button Rollout trên giao diện" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-rollout-button-position.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-rollout-button-position.png'),this)" /></p>
+<h4 id="rollout-271-unsaved">2.7.1 Unsaved Changes Detection</h4>
+<p><img alt="Popup Are you sure you want to leave" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-unsaved-changes-popup.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-unsaved-changes-popup.png'),this)" /></p>
+<ul>
+<li>Khi user có thay đổi trên rollout config (chưa bấm Rollout) và navigate ra ngoài: hiển thị popup <em>"Are you sure you want to leave?"</em>.</li>
+<li>Nếu không có thay đổi → navigate bình thường, không hiện popup.</li>
+</ul>
+<h4 id="rollout-272-confirm-popup">2.7.2 Bấm Rollout — Chưa có rollout đang active</h4>
+<p><img alt="Popup confirm Rollout version(s)" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-rollout-confirm-popup.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-rollout-confirm-popup.png'),this)" /></p>
+<ul>
+<li>Popup confirm: <strong><em>"Rollout version(s)?"</em></strong></li>
+<li>Nội dung: <em>"Once rolled out, these version(s) can not be edited"</em></li>
+</ul>
+<h4 id="rollout-273-override">2.7.3 Bấm Rollout — Đã có rollout đang active (Override)</h4>
+<ul>
+<li><strong>Popup 1</strong>: Giống 2.7.2 — <em>"Rollout version(s)?"</em></li>
+<li>Yes → <strong>Popup 2</strong>: <strong><em>"This will override the active rollout"</em></strong></li>
+</ul>
+<p><img alt="Popup override active rollout" src="rollout-by-mogenie-prd/assets/rollout-by-mogenie-override-active-rollout-popup.png" onerror="this.parentNode.replaceChild(makePH('rollout-by-mogenie-override-active-rollout-popup.png'),this)" /></p>
+<p>Nội dung Popup 2: <em>"This product already has an active rollout in progress. Proceeding will replace the current configuration and directly impact users currently using the product. Are you sure you want to continue?"</em></p>
+<h4 id="rollout-274-sau-rollout">2.7.4 Sau khi rollout thành công</h4>
+<table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Chi tiết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Version bị khoá</strong></td>
+<td>Các version trong rollout config bị khoá nội dung — không cho phép edit prompt, tool, bot config,...</td>
+</tr>
+<tr>
+<td><strong>Version cũ giữ khoá</strong></td>
+<td>Các version từ rollout trước đó cũng giữ trạng thái khoá</td>
+</tr>
+<tr>
+<td><strong>Button Rollout</strong></td>
+<td>Chuyển <strong>disabled</strong> cho đến khi có thay đổi mới trên rollout config</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Nguồn gốc: Confluence — [dán link Confluence vào đây]</em></p>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION DIVIDER
+    ══════════════════════════════════════════════════ -->
+    <div class="prd-section-divider">Permission Control</div>
+
+    <!-- ══════════════════════════════════════════════════
+         PERMISSION CONTROL PRD
+    ══════════════════════════════════════════════════ -->
+    <h1 id="permission-control-prd">Permission Control — PRD</h1>
+<blockquote>
+<p>Version: v0.9<br />
+Last updated: 05/05/2026<br />
+📁 ~/Documents/Claude/projects/mogenie/permission-control-prd/</p>
+</blockquote>
+
+<h2 id="pc-document-versions">Document Versions</h2>
+<table>
+<thead><tr><th>Version</th><th>Author</th><th>Ngày</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td>v0.1</td><td>TRAN BINH PHUONG</td><td>28/04/2026</td><td>Create document</td></tr>
+<tr><td>v0.4</td><td>TRAN BINH PHUONG</td><td>04/05/2026</td><td>Bổ sung Add user flow (Platform + Project); xác nhận Delete role behavior; làm rõ edge cases A4-A6; đổi "User" → "Project User" (Platform Tab Users); bổ sung Remove user action; điều chỉnh hiển thị tab Platform Access / Project Defaults / Project Access; thêm Default Permission Matrix (Section 3.3); cập nhật Add user validation (SSO first-login); cập nhật Session behavior → graceful degradation; confirm namespace separation</td></tr>
+<tr><td>v0.8</td><td>TRAN BINH PHUONG</td><td>05/05/2026</td><td>Fix Members column (4.3), tooltip disabled Delete (4.3/5.2), inconsistency session wording (4.1); làm rõ namespace uniqueness; thêm confirmation popup remove project member (5.1); thêm validation Platform membership; define leave project = self-remove; thêm edge cases D1/D2; Tab Project Access: 3 badge (default / custom by admin / custom); đổi "Permission Group" → "Project role"; đổi "Project User" → "Tenant User" (Platform role)</td></tr>
+<tr><td>v0.9</td><td>TRAN BINH PHUONG</td><td>05/05/2026</td><td>Thêm Section 3.4 — màn hình Access Pending cho user login SSO nhưng chưa được Admin phân quyền Platform</td></tr>
+</tbody>
+</table>
+
+<h2 id="pc-1-overview">1. Overview</h2>
+<p><strong>Objective:</strong> Cho phép role Admin quản lý toàn bộ quyền truy cập của user trên Platform và Project thông qua hệ thống role linh hoạt, đảm bảo tính bảo mật và minh bạch trong môi trường enterprise.</p>
+
+<h2 id="pc-2-pham-vi">2. Phạm vi tính năng</h2>
+<table>
+<thead><tr><th>Level</th><th>Feature list</th></tr></thead>
+<tbody>
+<tr><td><strong>Platform</strong></td><td>Provider Management V2, UI Components, Dashboard, Action Log, Billing, Permission Control</td></tr>
+<tr><td><strong>Project</strong></td><td>Bot, Tasks, Knowledge Base, Tool Manager, UI Components, LLM Providers, Evaluation, Accessibility, Permission Control</td></tr>
+</tbody>
+</table>
+
+<h2 id="pc-3-accessibility">3. Accessibility Matrix</h2>
+<h3 id="pc-31-platform-level">3.1 Đối với Platform level</h3>
+<table>
+<thead><tr><th>Role</th><th>Platform level</th><th>Project level</th></tr></thead>
+<tbody>
+<tr><td><strong>Super Admin</strong> (MoMo)</td><td>Full access — chỉ tồn tại, không hiển thị trên UI</td><td>Full access — chỉ tồn tại, không hiển thị trên UI</td></tr>
+<tr><td><strong>Admin</strong></td><td>Full access</td><td>Implicit access mọi project — có sẵn trong member list</td></tr>
+<tr><td><strong>Tenant User</strong></td><td>Không có quyền platform</td><td>Có quyền theo role được assign</td></tr>
+<tr><td><strong>[Custom role 1]</strong></td><td>Custom role mới cho Platform</td><td>—</td></tr>
+<tr><td><strong>[Custom role 2]</strong></td><td>—</td><td>Custom role mới cho Project, tự động available ở toàn bộ project</td></tr>
+</tbody>
+</table>
+<h3 id="pc-32-project-level">3.2 Đối với Project level</h3>
+<table>
+<thead><tr><th>Role</th><th>Project level</th></tr></thead>
+<tbody>
+<tr><td><strong>Project Owner</strong></td><td>Full quyền trong project</td></tr>
+<tr><td><strong>Editor / Viewer</strong></td><td>Quyền theo role được assign</td></tr>
+<tr><td><strong>[Custom role]</strong></td><td>Custom bởi Project Owner</td></tr>
+</tbody>
+</table>
+
+<h3 id="pc-33-permission-matrix">3.3 Default Permission Matrix</h3>
+<p>Ma trận dưới đây mô tả quyền mặc định của từng <strong>built-in role</strong>. Custom roles do Admin/PO tạo sẽ có permission riêng theo config.</p>
+<h4>Platform Level</h4>
+<table>
+<thead><tr><th>Feature</th><th>Super Admin</th><th>Admin</th><th>Tenant User</th></tr></thead>
+<tbody>
+<tr><td>Dashboard</td><td>CRUD</td><td>Read</td><td>—</td></tr>
+<tr><td>Billing</td><td>CRUD + Export</td><td>CRUD + Export</td><td>—</td></tr>
+<tr><td>Provider Management V2</td><td>CRUD</td><td>CRUD</td><td>—</td></tr>
+<tr><td>Action Log</td><td>Read + Export</td><td>Read + Export</td><td>—</td></tr>
+<tr><td>UI Components</td><td>CRUD</td><td>CRUD</td><td>—</td></tr>
+<tr><td>Permission Control</td><td>CRUD</td><td>CRUD</td><td>—</td></tr>
+</tbody>
+</table>
+<h4>Project Level</h4>
+<table>
+<thead><tr><th>Feature</th><th>Admin (implicit)</th><th>Project Owner</th><th>Editor</th><th>Viewer</th></tr></thead>
+<tbody>
+<tr><td>Bot</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
+<tr><td>Tasks</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
+<tr><td>Knowledge Base</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
+<tr><td>Tool Manager</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
+<tr><td>UI Components</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
+<tr><td>LLM Providers</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
+<tr><td>Evaluation</td><td>Read</td><td>Read + Export</td><td>Read + Export</td><td>Read</td></tr>
+<tr><td>Accessibility</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
+<tr><td>Permission Control</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Admin không có Delete ở project level là <strong>intentional</strong> — tránh Admin vô tình xóa asset của project đang production.</li>
+<li>Editor tạm thời có permission ngang Project Owner <em>(pending calibration — sẽ review trong sprint tiếp theo)</em>.</li>
+<li>KB Export: thuộc action Export, không phải Delete — Viewer <strong>không</strong> có quyền Export.</li>
+<li>Namespace: Platform roles và Project Default roles có namespace riêng biệt — cùng tên được phép tồn tại ở 2 namespace (ví dụ: Platform role "Senior Editor" và Project Default role "Senior Editor" là 2 thực thể độc lập, không conflict). Custom roles (project-level, do PO tạo) chỉ tồn tại trong phạm vi project tạo ra chúng.</li>
+</ul>
+</blockquote>
+
+<h3 id="pc-34-access-pending">3.4 Access Pending — Trạng thái chưa được phân quyền</h3>
+<p><strong>Trigger:</strong> User login thành công qua SSO nhưng chưa được Admin add vào Platform (chưa có Platform role nào được assign).</p>
+<blockquote>
+<p><strong>Note:</strong> Đây là trạng thái đặc trưng của <strong>Tenant User mới</strong> — user đã tồn tại trong hệ thống (đã login SSO ít nhất 1 lần) nhưng Admin chưa phân quyền. Khác với user chưa login lần nào — user đó hoàn toàn không tồn tại trong hệ thống.</p>
+</blockquote>
+<p><strong>Màn hình hiển thị:</strong> Access Pending screen — thay thế toàn bộ giao diện Platform, không có sidebar navigation.</p>
+<p><strong>Nội dung màn hình:</strong></p>
+<table>
+<thead><tr><th>Thành phần</th><th>Nội dung</th></tr></thead>
+<tbody>
+<tr><td>Icon</td><td>Shield cảnh báo (màu cam)</td></tr>
+<tr><td>Tiêu đề</td><td>"Access Pending"</td></tr>
+<tr><td>Mô tả</td><td>Tài khoản đã được tạo nhưng chưa có quyền truy cập platform hoặc project</td></tr>
+<tr><td>Hướng dẫn</td><td>Admin sẽ review và phân quyền; User sẽ được cấp role; User sẽ nhận thông báo khi được cấp quyền</td></tr>
+<tr><td>Link</td><td>Liên hệ Admin của hệ thống (mở email client)</td></tr>
+<tr><td>Caption</td><td>"Bạn đang đăng nhập với tư cách user mới — chưa có quyền nào được phân công"</td></tr>
+</tbody>
+</table>
+<p><strong>Resolution flow:</strong></p>
+<ol>
+<li>Admin vào Tab Users (Platform level) → Add user vào Platform với role tương ứng</li>
+<li>User nhận <strong>in-app notification</strong> về role được assign</li>
+<li>User reload trang → load giao diện bình thường với role mới — không cần login lại</li>
+</ol>
+
+<h2 id="pc-4-platform-level">4. Platform Level</h2>
+<p><strong>Entry point:</strong> Platform / Permission Control<br />
+Giao diện gồm <strong>3 tab</strong>: Users, Platform Access, Project Defaults</p>
+
+<h3 id="pc-41-tab-users">4.1 Tab Users</h3>
+<p><img alt="Tab Users — Platform Level" src="permission-control-prd/assets/permission-control-platform-users.png" onerror="this.parentNode.replaceChild(makePH('permission-control-platform-users.png'),this)" /></p>
+<p><strong>Cấu trúc danh sách:</strong></p>
+<table>
+<thead><tr><th>Field</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><strong>Name</strong></td><td>Tên hiển thị của user</td></tr>
+<tr><td><strong>Email</strong></td><td>Email đăng ký</td></tr>
+<tr><td><strong>Platform Role</strong></td><td>Role hiện tại ở platform level</td></tr>
+<tr><td><strong>Actions</strong></td><td>Change role / Remove user</td></tr>
+</tbody>
+</table>
+<p><strong>Behavior — Danh sách:</strong></p>
+<ul>
+<li>Sort mặc định: Admin đang đăng nhập (me) lên đầu, rồi đến các user khác theo tên tăng dần</li>
+<li>Pagination: 50 items/trang, numbered pagination</li>
+<li>Admin không thể tự thay đổi role của chính mình</li>
+<li>Tối thiểu 2 Admin tại mọi thời điểm — block action nếu vi phạm, hiển thị toast error: <em>"Hệ thống yêu cầu tối thiểu 2 Admin. Vui lòng thêm Admin mới trước khi thực hiện thay đổi này."</em></li>
+</ul>
+<p><strong>Remove user flow:</strong></p>
+<ul>
+<li>Admin click icon Remove tại cột Actions → confirmation popup</li>
+<li>Confirm → user bị xoá khỏi platform, mất toàn bộ quyền truy cập</li>
+<li>Admin không thể remove chính mình; không thể remove nếu vi phạm rule tối thiểu 2 Admin</li>
+</ul>
+<p><strong>Add user flow:</strong></p>
+<ul>
+<li><strong>Trigger:</strong> Admin click button <strong>"+ Add user"</strong> ở góc phải header → hệ thống mở modal nhập thông tin</li>
+</ul>
+<p><strong>Bước 1 — Nhập email:</strong></p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Validation</th></tr></thead>
+<tbody>
+<tr><td>Email</td><td>Text input</td><td>Required. Phải là email đã từng đăng nhập vào hệ thống ít nhất 1 lần (qua SSO)</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Nếu email không tồn tại trong hệ thống → inline error: <em>"Email không tồn tại trong hệ thống. Vui lòng kiểm tra lại."</em></li>
+<li>Nếu email đã là thành viên platform → inline error: <em>"User này đã có trên platform."</em></li>
+</ul>
+<p><strong>Bước 2 — Chọn role:</strong></p>
+<ul>
+<li>Dropdown: danh sách tất cả Platform role khả dụng (Admin, Tenant User + custom platform roles nếu có)</li>
+<li>Field required — button Submit disabled cho đến khi chọn xong role</li>
+</ul>
+<p><strong>Bước 3 — Submit:</strong></p>
+<ul>
+<li>Admin click <strong>"Add"</strong> → system add user với role đã chọn</li>
+<li>Toast success: <em>"Đã thêm [email] vào platform với role [role name]."</em></li>
+<li>User được add nhận in-app notification về role của mình</li>
+</ul>
+<p><strong>Change role flow:</strong></p>
+<ol>
+<li>Admin click vào role hiện tại của user → dropdown hiện danh sách role khả dụng</li>
+<li>Admin chọn role mới → apply ngay lập tức</li>
+<li>User bị ảnh hưởng nhận in-app notification; session xử lý theo <strong>graceful degradation</strong> (xem Section 8)</li>
+</ol>
+<p><strong>Edge case — Admin bị downgrade xuống User:</strong></p>
+<ul>
+<li>Project đang là Project Owner: <strong>giữ nguyên</strong> role PO</li>
+<li>Project không phải PO: <strong>tự động chuyển thành Viewer</strong></li>
+</ul>
+
+<h3 id="pc-42-tab-platform-access">4.2 Tab Platform Access</h3>
+<p><strong>Objective:</strong> Quản lý các role có quyền effect tại Platform level.</p>
+<p><img alt="Tab Platform Access" src="permission-control-prd/assets/permission-control-platform-access.png" onerror="this.parentNode.replaceChild(makePH('permission-control-platform-access.png'),this)" /></p>
+<p><strong>Cấu trúc danh sách:</strong></p>
+<table>
+<thead><tr><th>Field</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><strong>#</strong></td><td>STT</td></tr>
+<tr><td><strong>Role</strong></td><td>Tên role + badge (default / custom)</td></tr>
+<tr><td><strong>Description</strong></td><td>Mô tả ngắn</td></tr>
+<tr><td><strong>Members</strong></td><td>Số user đang được assign role này</td></tr>
+<tr><td><strong>Actions</strong></td><td>View / Edit / Delete</td></tr>
+</tbody>
+</table>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>Thứ tự hiển thị: Default roles lên đầu, sau đó custom roles theo tên tăng dần</li>
+<li>Pagination: 50 items/trang</li>
+<li>Default roles (Admin, Tenant User): <strong>chỉ hiển thị icon View</strong>, ẩn hoàn toàn icon Edit và Delete</li>
+<li>Custom roles có member: Edit enabled, Delete <strong>disabled</strong> + tooltip <em>"Role đang có [X] members"</em></li>
+<li>Custom roles không có member: Edit và Delete <strong>enabled</strong></li>
+<li>Add new role: Button <strong>"+ New role"</strong> ở góc phải header → navigate sang Màn hình tạo role (6.1)</li>
+</ul>
+<p><strong>Edit role có member:</strong></p>
+<ul>
+<li>Trigger: Admin click Save sau khi sửa permissions</li>
+<li>Hiển thị warning popup: <em>"Thay đổi này ảnh hưởng đến [X] projects và [Y] members."</em></li>
+<li>Click <strong>Confirm</strong> → apply ngay; session của member bị ảnh hưởng xử lý theo <strong>graceful degradation</strong> (xem Section 8)</li>
+<li>Click <strong>Cancel</strong> → hủy, không thay đổi gì</li>
+</ul>
+<p><strong>Delete role:</strong></p>
+<ul>
+<li>Chỉ delete được khi Members = 0</li>
+<li>Hiển thị confirmation popup trước khi xóa</li>
+</ul>
+
+<h3 id="pc-43-tab-project-defaults">4.3 Tab Project Defaults</h3>
+<p><strong>Objective:</strong> Quản lý các role mặc định có effect tại toàn bộ Project trong hệ thống. Project Owner có thể assign các role này cho member nhưng <strong>không xóa được</strong> khỏi project.</p>
+<p><img alt="Tab Project Defaults" src="permission-control-prd/assets/permission-control-project-defaults.png" onerror="this.parentNode.replaceChild(makePH('permission-control-project-defaults.png'),this)" /></p>
+<p><strong>Cấu trúc danh sách:</strong></p>
+<table>
+<thead><tr><th>Field</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><strong>#</strong></td><td>STT</td></tr>
+<tr><td><strong>Role</strong></td><td>Tên role + badge (default / custom)</td></tr>
+<tr><td><strong>Description</strong></td><td>Mô tả ngắn</td></tr>
+<tr><td><strong>Members</strong></td><td>Tổng số member được assign role này (across toàn bộ project)</td></tr>
+<tr><td><strong>Actions</strong></td><td>View / Edit / Delete</td></tr>
+</tbody>
+</table>
+<p><strong>Behavior:</strong></p>
+<ul>
+<li>Thứ tự hiển thị mặc định: <strong>Project Owner → Editor → Viewer</strong> (default roles), sau đó custom roles theo tên tăng dần</li>
+<li>Default roles (Project Owner, Editor, Viewer): <strong>chỉ hiển thị icon View</strong>, ẩn hoàn toàn icon Edit và Delete</li>
+<li>Custom roles: CRUD tương tự Tab Platform Access</li>
+<li>Sau khi tạo role mới: tự động available ở <strong>mọi Project</strong></li>
+<li>Edit role có member: warning popup <em>"Thay đổi này ảnh hưởng đến [X] projects và [Y] members"</em> → confirm → apply ngay; session xử lý theo <strong>graceful degradation</strong> (xem Section 8)</li>
+<li>Custom roles có member: Delete <strong>disabled</strong> + tooltip khi hover: <em>"Role đang có [X] members"</em></li>
+<li>Custom roles không có member: Delete <strong>enabled</strong></li>
+</ul>
+<blockquote>
+<p><strong>Note</strong> hiển thị đầu tab: <em>"Toàn bộ các role hiển thị tại đây sẽ là role mặc định ở từng project. Project Owner có thể phân quyền cho member với những role này nhưng không thể sửa hoặc xóa chúng."</em></p>
+</blockquote>
+
+<h2 id="pc-5-project-level">5. Project Level</h2>
+<p><strong>Entry point:</strong> Project / Permission Control<br />
+Giao diện gồm <strong>2 tab</strong>: Users, Project Access</p>
+
+<h3 id="pc-51-tab-users">5.1 Tab Users</h3>
+<p><img alt="Tab Users — Project Level" src="permission-control-prd/assets/permission-control-project-users.png" onerror="this.parentNode.replaceChild(makePH('permission-control-project-users.png'),this)" /></p>
+<p><strong>Cấu trúc danh sách:</strong></p>
+<table>
+<thead><tr><th>Field</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><strong>Name</strong></td><td>Tên hiển thị</td></tr>
+<tr><td><strong>Email</strong></td><td>Email đăng ký</td></tr>
+<tr><td><strong>Role</strong></td><td>Role trong project</td></tr>
+<tr><td><strong>Actions</strong></td><td>Edit role / Remove</td></tr>
+</tbody>
+</table>
+<p><strong>Behavior — Danh sách:</strong></p>
+<ul>
+<li>Admin hiển thị sẵn trong danh sách ngay khi project được tạo — role label: "Admin", không ai edit hoặc remove được</li>
+<li>Sort mặc định: Admin lên đầu → Project Owner → Member theo tên tăng dần</li>
+<li>Pagination: 50 items/trang</li>
+</ul>
+<p><strong>Add member flow:</strong></p>
+<ul>
+<li><strong>Trigger:</strong> PO hoặc Admin click button <strong>"+ Add member"</strong> ở góc phải header → hệ thống mở modal nhập thông tin</li>
+</ul>
+<p><strong>Bước 1 — Nhập email:</strong></p>
+<table>
+<thead><tr><th>Field</th><th>Type</th><th>Validation</th></tr></thead>
+<tbody>
+<tr><td>Email</td><td>Text input</td><td>Required. Phải là email đã từng đăng nhập vào hệ thống ít nhất 1 lần (qua SSO)</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Nếu email không tồn tại trong hệ thống (chưa login SSO lần nào) → inline error: <em>"Email không tồn tại trong hệ thống. Vui lòng kiểm tra lại."</em></li>
+<li>Nếu email tồn tại nhưng chưa được Admin add vào Platform → toast: <em>"User này chưa được thêm vào Platform. Vui lòng liên hệ Admin để cấp quyền truy cập hệ thống trước."</em></li>
+<li>Nếu email là Admin → toast: <em>"User này đã là Admin — đã có quyền truy cập project. Không cần thêm."</em></li>
+<li>Nếu email đã là member trong project → inline error: <em>"User này đã có trong project."</em></li>
+</ul>
+<p><strong>Bước 2 — Chọn role:</strong></p>
+<ul>
+<li>Dropdown: danh sách role khả dụng trong project (Project Owner, Editor, Viewer + custom roles do Admin tạo + project roles do PO tạo)</li>
+<li>Field required</li>
+</ul>
+<p><strong>Bước 3 — Submit:</strong></p>
+<ul>
+<li>Click <strong>"Add"</strong> → user được add vào project</li>
+<li>Toast success: <em>"Đã thêm [email] vào project với role [role name]."</em></li>
+</ul>
+<p><strong>Change role / Remove:</strong></p>
+<ul>
+<li>PO hoặc Admin click icon Remove tại cột Actions → <strong>confirmation popup</strong> trước khi xóa</li>
+<li>PO promote member lên PO: được phép — 2 PO có quyền ngang nhau</li>
+<li>PO remove member: được phép — <strong>trừ</strong> Admin và PO duy nhất</li>
+<li>Admin có thể promote/remove bất kỳ member nào trong project</li>
+<li>Block remove PO duy nhất: popup <em>"Project cần ít nhất 1 Project Owner. Vui lòng assign PO mới trước."</em></li>
+</ul>
+<p><strong>Leave project (self-remove):</strong></p>
+<ul>
+<li>Member (kể cả PO) có thể tự remove mình khỏi project bằng cách click icon Remove tại row của chính mình → xử lý tương tự Remove member thông thường</li>
+<li>Nếu người đang self-remove là <strong>PO duy nhất</strong>: block theo edge case B2</li>
+</ul>
+
+<h3 id="pc-52-tab-project-access">5.2 Tab Project Access</h3>
+<p><strong>Objective:</strong> Hiển thị toàn bộ role trong project dưới dạng danh sách phẳng, phân biệt rõ nguồn gốc qua badge.</p>
+<p><img alt="Tab Project Access" src="permission-control-prd/assets/permission-control-project-access.png" onerror="this.parentNode.replaceChild(makePH('permission-control-project-access.png'),this)" /></p>
+<p>Hiển thị <strong>danh sách phẳng duy nhất</strong> — không chia nhóm. Tất cả role được phân biệt qua badge:</p>
+<ul>
+<li><strong>default</strong>: Role mặc định của hệ thống, không do ai tạo (Project Owner, Editor, Viewer). PO chỉ View, <strong>ẩn</strong> icon Edit/Delete.</li>
+<li><strong>custom by admin</strong>: Role được Admin tạo ở Tab Project Defaults (Platform level). PO chỉ View, <strong>ẩn</strong> icon Edit/Delete.</li>
+<li><strong>custom</strong>: Role do Project Owner tạo riêng cho project này. PO có full CRUD.</li>
+</ul>
+<table>
+<thead><tr><th>Nguồn</th><th>Badge</th><th>Ai quản lý</th><th>PO có sửa/xóa không</th></tr></thead>
+<tbody>
+<tr><td>System built-in (không do ai tạo)</td><td><strong>default</strong></td><td>—</td><td>❌ Không — ẩn icon Edit/Delete</td></tr>
+<tr><td>Platform-created (Admin tạo ở Tab Project Defaults)</td><td><strong>custom by admin</strong></td><td>Admin platform</td><td>❌ Không — ẩn icon Edit/Delete</td></tr>
+<tr><td>Project-created (PO tạo)</td><td><strong>custom</strong></td><td>Project Owner</td><td>✅ Có (nếu không còn member)</td></tr>
+</tbody>
+</table>
+<p><strong>Delete behavior cho custom project roles:</strong></p>
+<ul>
+<li>Còn member: Delete <strong>disabled</strong> + tooltip khi hover: <em>"Role đang có [X] members"</em></li>
+<li>Không còn member: Delete <strong>enabled</strong> — hiển thị confirmation popup trước khi xóa</li>
+</ul>
+<p><strong>Cấu trúc danh sách (chung cả 2 nhóm):</strong></p>
+<table>
+<thead><tr><th>Field</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><strong>Role</strong></td><td>Tên + badge</td></tr>
+<tr><td><strong>Description</strong></td><td>Mô tả ngắn</td></tr>
+<tr><td><strong>Members</strong></td><td>Số member trong project đang dùng role này</td></tr>
+<tr><td><strong>Actions</strong></td><td>View / Edit / Delete (tùy nhóm)</td></tr>
+</tbody>
+</table>
+
+<h2 id="pc-6-create-screens">6. Màn hình tạo Role</h2>
+<p>Layout <strong>2 cột</strong>: Role details (trái) + Permissions by module (phải)</p>
+
+<h3 id="pc-61-platform-role">6.1 Tạo Platform Role</h3>
+<p><strong>Trigger:</strong> Click "<strong>+ New role</strong>" tại Tab Platform Access</p>
+<p><img alt="Màn hình tạo Platform Role" src="permission-control-prd/assets/permission-control-create-platform-role.png" onerror="this.parentNode.replaceChild(makePH('permission-control-create-platform-role.png'),this)" /></p>
+<p><strong>Role details:</strong></p>
+<ul>
+<li><strong>Role Name:</strong> required, unique trong <strong>Platform namespace</strong> (không trùng với các Platform roles khác)</li>
+<li><strong>Description:</strong> optional</li>
+</ul>
+<p><strong>Permissions by module — Platform features:</strong></p>
+<table>
+<thead><tr><th>Module</th><th>Actions khả dụng</th></tr></thead>
+<tbody>
+<tr><td>Dashboard</td><td>Read, Create, Update, Delete</td></tr>
+<tr><td>Billing</td><td>Read, Create, Update, Delete, Export</td></tr>
+<tr><td>Provider Management V2</td><td>Read, Create, Update, Delete</td></tr>
+<tr><td>Action Log</td><td>Read, Export</td></tr>
+<tr><td>UI Components</td><td>Read, Create, Update, Delete</td></tr>
+<tr><td>Permission Control</td><td>Read, Create, Update, Delete</td></tr>
+</tbody>
+</table>
+<p><strong>Validation:</strong></p>
+<ul>
+<li>Create / Update / Delete chỉ enable khi <strong>Read</strong> được tick</li>
+<li>Untick Read → auto untick toàn bộ action còn lại của module đó</li>
+</ul>
+<p><strong>Submit:</strong> Button <strong>"Create role"</strong> — disabled nếu Role Name trống</p>
+
+<h3 id="pc-62-project-default-role">6.2 Tạo Project Default Role</h3>
+<p><strong>Trigger:</strong> Click "<strong>+ New role</strong>" tại Tab Project Defaults</p>
+<p><img alt="Màn hình tạo Project Default Role" src="permission-control-prd/assets/permission-control-create-project-role.png" onerror="this.parentNode.replaceChild(makePH('permission-control-create-project-role.png'),this)" /></p>
+<p><strong>Role details:</strong></p>
+<ul>
+<li><strong>Role Name:</strong> required, unique trong <strong>Project Default namespace</strong> (không trùng với các Project Default roles khác)</li>
+<li><strong>Description:</strong> optional</li>
+</ul>
+<blockquote>
+<p><strong>Note:</strong> <em>"Role này sẽ tự động available ở toàn bộ Project. Project Owner assign được nhưng không xóa được."</em></p>
+</blockquote>
+<p><strong>Permissions by module — Project features:</strong></p>
+<table>
+<thead><tr><th>Module</th><th>Actions khả dụng</th></tr></thead>
+<tbody>
+<tr><td>Bot</td><td>Read, Create, Update, Delete</td></tr>
+<tr><td>Tasks</td><td>Read, Create, Update, Delete</td></tr>
+<tr><td>Knowledge Base</td><td>Read, Create, Update, Delete</td></tr>
+<tr><td>Tool Manager</td><td>Read, Create, Update, Delete</td></tr>
+<tr><td>UI Components</td><td>Read, Create, Update, Delete</td></tr>
+<tr><td>LLM Providers</td><td>Read, Create, Update, Delete</td></tr>
+<tr><td>Evaluation</td><td>Read, Export</td></tr>
+<tr><td>Accessibility</td><td>Read, Create, Update, Delete</td></tr>
+<tr><td>Permission Control</td><td>Read, Create, Update, Delete</td></tr>
+</tbody>
+</table>
+<p><strong>Validation:</strong> Tương tự 6.1</p>
+
+<h3 id="pc-63-permission-group">6.3 Tạo Project Role (Project level)</h3>
+<p><strong>Trigger:</strong> Click "<strong>+ New role</strong>" tại Tab Project Access</p>
+<p><img alt="Màn hình tạo Project Role" src="permission-control-prd/assets/permission-control-create-permission-group.png" onerror="this.parentNode.replaceChild(makePH('permission-control-create-permission-group.png'),this)" /></p>
+<p><strong>Role details:</strong></p>
+<ul>
+<li><strong>Role Name:</strong> required, unique trong project này — không được trùng với tên bất kỳ role nào đang hiển thị trong Tab Project Access của project đó</li>
+<li><strong>Description:</strong> optional</li>
+</ul>
+<blockquote>
+<p><strong>Context note:</strong> <em>"Config bởi Project Owner — chỉ áp dụng cho project này, độc lập với Admin platform."</em></p>
+</blockquote>
+<p><strong>Permissions by module:</strong> Tương tự 6.2 — toàn bộ Project features</p>
+<p><strong>Submit:</strong> Button <strong>"Create role"</strong> — disabled nếu Role Name trống</p>
+
+<h2 id="pc-7-edge-cases">7. Edge Cases</h2>
+<table>
+<thead><tr><th>Case</th><th>Behavior</th></tr></thead>
+<tbody>
+<tr><td><strong>A1</strong> Remove Admin khiến còn &lt; 2 Admin</td><td>Block action. Toast: <em>"Hệ thống yêu cầu tối thiểu 2 Admin."</em></td></tr>
+<tr><td><strong>A1+</strong> Bất kỳ Admin bị remove</td><td>Email notification đến toàn bộ Admin hiện tại + người bị remove</td></tr>
+<tr><td><strong>A2</strong> Admin downgrade xuống User</td><td>Giữ PO ở project đang là PO. Chuyển Viewer ở project còn lại</td></tr>
+<tr><td><strong>A3</strong> Add email của Admin vào project</td><td>Toast: <em>"User này đã là Admin — đã có quyền truy cập project."</em> Không add duplicate</td></tr>
+<tr><td><strong>A4</strong> Add email không tồn tại trong hệ thống</td><td>Inline error: <em>"Email không tồn tại trong hệ thống. Vui lòng kiểm tra lại."</em> Block action</td></tr>
+<tr><td><strong>A5</strong> Add email đã là thành viên platform (khi add Platform user)</td><td>Inline error: <em>"User này đã có trên platform."</em> Block action</td></tr>
+<tr><td><strong>A6</strong> Add email đã là member trong project</td><td>Inline error: <em>"User này đã có trong project."</em> Block action</td></tr>
+<tr><td><strong>B1</strong> Remove user là PO duy nhất của ≥1 project</td><td>Block. Popup liệt kê tên project bị ảnh hưởng, mỗi project có button direct link navigate sang Permission Control của project đó. Wording: <em>"User này là Project Owner duy nhất của các project sau. Vui lòng assign Project Owner mới trước khi xoá: [Project A →] [Project B →]"</em></td></tr>
+<tr><td><strong>B2</strong> PO duy nhất tự remove mình (leave project)</td><td>Block. Popup: <em>"Bạn là Project Owner duy nhất. Vui lòng assign Project Owner mới trước khi rời project."</em></td></tr>
+<tr><td><strong>B3</strong> Admin promote/remove member trong project</td><td>Cho phép — Admin có quyền cao hơn PO</td></tr>
+<tr><td><strong>C1</strong> Delete custom platform role còn member</td><td>Block. Delete icon disabled + tooltip: <em>"Role đang có [X] members."</em></td></tr>
+<tr><td><strong>C2</strong> Delete custom project role còn member</td><td>Block. Delete icon disabled + tooltip: <em>"Role đang có [X] members."</em></td></tr>
+<tr><td><strong>C3</strong> Edit permission role/group đang có member</td><td>Warning popup: <em>"Thay đổi ảnh hưởng [X] projects / [Y] members."</em> → Confirm → apply; session xử lý theo graceful degradation (xem Section 8)</td></tr>
+<tr><td><strong>D1</strong> Add project member — email tồn tại trong hệ thống nhưng chưa được Admin add vào Platform</td><td>Block. Toast: <em>"User này chưa được thêm vào Platform. Vui lòng liên hệ Admin để cấp quyền truy cập hệ thống trước."</em></td></tr>
+<tr><td><strong>D2</strong> Project role name trùng với tên role khác trong cùng Tab Project Access</td><td>Block. Inline error: <em>"Tên này đã được sử dụng bởi một role khác trong project. Vui lòng chọn tên khác."</em></td></tr>
+</tbody>
+</table>
+
+<h2 id="pc-8-session-notification">8. Session &amp; Notification</h2>
+<p><strong>Session behavior — Graceful degradation:</strong></p>
+<p>Khi role/permission của user bị thay đổi trong khi họ đang active, hệ thống <strong>không</strong> force kick session ngay lập tức. Thay vào đó:</p>
+<ul>
+<li><strong>Detection trigger:</strong> User thực hiện một action cụ thể (gọi API, submit form, click button có effect) — hệ thống intercept và phát hiện permission đã thay đổi tại thời điểm đó.</li>
+<li><strong>Behavior:</strong> Hiển thị popup thông báo tại điểm action bị intercept: <em>"Quyền truy cập của bạn đã thay đổi. Vui lòng tải lại trang để tiếp tục."</em> — với button <strong>Tải lại</strong> và button <strong>Bỏ qua</strong> (dismiss).</li>
+<li><strong>Sau khi reload (F5):</strong> Load giao diện với role/permission mới — không cần login lại.</li>
+<li><strong>Data safety:</strong> Action bị intercept <strong>không được execute</strong> — không corrupt data, không gãy flow mid-operation.</li>
+<li><strong>Scope:</strong> Apply cho tất cả tab đang mở (nếu feasible về tech); tối thiểu apply cho tab đang thao tác.</li>
+</ul>
+<blockquote><p><strong>Note kỹ thuật:</strong> Không dùng WebSocket/SSE để push real-time. Detection xảy ra on-demand tại thời điểm request API được gửi đi — backend trả về permission-changed error, frontend intercept và hiển thị popup.</p></blockquote>
+<p><strong>In-app notification:</strong></p>
+<ul>
+<li><strong>Trigger:</strong> user bị thay đổi role (cả Platform và Project)</li>
+<li><strong>Hiển thị:</strong> ngay lập tức sau khi action được apply (nằm trong notification center, không phải popup chặn)</li>
+</ul>
+<p><strong>Email notification:</strong></p>
+<ul>
+<li><strong>Trigger:</strong> bất kỳ Admin bị remove khỏi platform</li>
+<li><strong>Recipients:</strong> toàn bộ Admin hiện tại + người bị remove</li>
+<li><strong>Wording:</strong> TBD (confirm ở round final)</li>
+</ul>
+
+<h2 id="pc-9-action-log">9. Action Log</h2>
+<table>
+<thead><tr><th>Action</th><th>Event hiển thị</th></tr></thead>
+<tbody>
+<tr><td>Add user (Platform)</td><td>Add <code>[email]</code> với role <code>[role name]</code></td></tr>
+<tr><td>Change user role (Platform)</td><td>Edit <code>[email]</code> from <code>[old role]</code> to <code>[new role]</code></td></tr>
+<tr><td>Remove user (Platform)</td><td>Remove <code>[email]</code> khỏi platform</td></tr>
+<tr><td>Create platform role</td><td>Create platform role <code>[role name]</code></td></tr>
+<tr><td>Edit platform role</td><td>Update platform role <code>[role name]</code></td></tr>
+<tr><td>Delete platform role</td><td>Delete platform role <code>[role name]</code></td></tr>
+<tr><td>Create project default role</td><td>Create project role <code>[role name]</code></td></tr>
+<tr><td>Edit project default role</td><td>Update project role <code>[role name]</code></td></tr>
+<tr><td>Delete project default role</td><td>Delete project role <code>[role name]</code></td></tr>
+<tr><td>Add project member</td><td>Add <code>[email]</code> vào project <code>[project name]</code> với role <code>[role name]</code></td></tr>
+<tr><td>Change project member role</td><td>Edit <code>[email]</code> in <code>[project name]</code> from <code>[old role]</code> to <code>[new role]</code></td></tr>
+<tr><td>Remove project member</td><td>Remove <code>[email]</code> khỏi project <code>[project name]</code></td></tr>
+<tr><td>Create project role</td><td>Create project role <code>[role name]</code> in <code>[project name]</code></td></tr>
+<tr><td>Edit project role</td><td>Update project role <code>[role name]</code> in <code>[project name]</code></td></tr>
+<tr><td>Delete project role</td><td>Delete project role <code>[role name]</code> in <code>[project name]</code></td></tr>
+</tbody>
+</table>
+<hr />
+<p><em>Nguồn gốc: Confluence — [dán link Confluence vào đây]</em></p>
+
+    <!-- ══════════════════════════════════════════════════
+         PERMISSION METRIC
+    ══════════════════════════════════════════════════ -->
+    <h1 id="permission-metric">Permission Metric</h1>
+<blockquote>
+<p>Source: <code>permission-metric.md</code> — Rewritten for readability<br />
+Last updated: 05/05/2026</p>
+</blockquote>
+<p>Danh sách toàn bộ permission keys theo từng module, chia theo <strong>Platform Level</strong> và <strong>Project Level</strong>.</p>
+
+<h2 id="pm-platform-level">🏢 Platform Level</h2>
+
+<h3 id="pm-1-project">1. Project</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>project:read</code></td><td>Xem danh sách project</td></tr>
+<tr><td><code>project:create</code></td><td>Tạo project mới</td></tr>
+<tr><td><code>project:update</code></td><td>Chỉnh sửa project</td></tr>
+<tr><td><code>project:delete</code></td><td>Xóa project</td></tr>
+</tbody>
+</table>
+
+<h3 id="pm-2-dashboard">2. Dashboard</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>dash_board:read</code></td><td>Xem Dashboard</td></tr>
+</tbody>
+</table>
+
+<h3 id="pm-3-ui-management">3. UI Component Management</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>ui_component_pl:read</code></td><td>Xem UI Component</td></tr>
+<tr><td><code>ui_component_pl:create</code></td><td>Tạo UI Component</td></tr>
+<tr><td><code>ui_component_pl:update</code></td><td>Chỉnh sửa UI Component</td></tr>
+<tr><td><code>ui_component_pl:delete</code></td><td>Xóa UI Component</td></tr>
+</tbody>
+</table>
+
+<h3 id="pm-4-billing">4. Billing</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>billing:read</code></td><td>Xem thông tin billing</td></tr>
+</tbody>
+</table>
+
+<h3 id="pm-5-action-log">5. Action Log</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>action_log:read</code></td><td>Xem Action Log</td></tr>
+</tbody>
+</table>
+
+<h3 id="pm-6-permission-control">6. Permission Control</h3>
+<blockquote style="border-left:3px solid #d92d20;background:#fef3f2;padding:8px 14px;margin-bottom:12px;border-radius:0 6px 6px 0;">
+🔒 <strong>Built-in only</strong> — Các permission key trong module này <strong>không configurable qua custom role</strong>. Chỉ thuộc về built-in roles (Super Admin, Admin) để tránh privilege escalation.
+</blockquote>
+<p><strong>Platform scope:</strong></p>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>user_role:read</code></td><td>Xem danh sách role</td></tr>
+<tr><td><code>user_role:add</code></td><td>Thêm role</td></tr>
+<tr><td><code>user_role:update</code></td><td>Chỉnh sửa role</td></tr>
+<tr><td><code>user_role:delete</code></td><td>Xóa role</td></tr>
+<tr><td><code>permission:read</code></td><td>Xem permission</td></tr>
+<tr><td><code>permission:update</code></td><td>Chỉnh sửa permission</td></tr>
+<tr><td><code>permission:delete</code></td><td>Xóa permission</td></tr>
+<tr><td><code>user:read</code></td><td>Xem danh sách user</td></tr>
+<tr><td><code>user:edit</code></td><td>Chỉnh sửa user</td></tr>
+</tbody>
+</table>
+<p><strong>Project scope</strong> <em>(quản lý từ Platform level):</em></p>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>permission_group:read</code></td><td>Xem permission group</td></tr>
+<tr><td><code>permission_group:create</code></td><td>Tạo permission group</td></tr>
+<tr><td><code>permission_group:edit</code></td><td>Chỉnh sửa permission group</td></tr>
+<tr><td><code>permission_group:delete</code></td><td>Xóa permission group</td></tr>
+<tr><td><code>member:read</code></td><td>Xem danh sách member</td></tr>
+<tr><td><code>member:add</code></td><td>Thêm member</td></tr>
+<tr><td><code>member:edit</code></td><td>Chỉnh sửa member</td></tr>
+<tr><td><code>member:remove</code></td><td>Xóa member khỏi group</td></tr>
+</tbody>
+</table>
+
+<h2 id="pm-project-level">📁 Project Level</h2>
+
+<h3 id="pm-1-bot">1. Bot</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td><code>bot:read</code></td><td>Xem bot</td><td></td></tr>
+<tr><td><code>bot:create</code></td><td>Tạo bot</td><td></td></tr>
+<tr><td><code>bot:update</code></td><td>Chỉnh sửa bot</td><td></td></tr>
+<tr><td><code>bot:delete</code></td><td>Xóa bot</td><td></td></tr>
+<tr><td><code>bot:chat</code></td><td>(2.1) Chat trực tiếp với bot</td><td></td></tr>
+<tr><td><code>message:trace</code></td><td>(2.2) Xem Message Tracing</td><td>⚠️ Ko cần thiết phải phân quyền</td></tr>
+<tr><td><code>conversation_log:read</code></td><td>(2.3) Xem Conversation Log</td><td>⚠️ Ko cần thiết phải phân quyền</td></tr>
+<tr><td><code>version:read</code></td><td>(2.4) Xem Version / Prompt</td><td></td></tr>
+<tr><td><code>version:create</code></td><td>(2.4) Tạo version mới</td><td></td></tr>
+<tr><td><code>version:update</code></td><td>(2.4) Chỉnh sửa version</td><td></td></tr>
+<tr><td><code>version:delete</code></td><td>(2.4) Xóa version</td><td></td></tr>
+<tr><td><code>rollout:deploy</code></td><td>(2.5) Deploy rollout</td><td></td></tr>
+</tbody>
+</table>
+
+<h3 id="pm-2-kb">2. Knowledge Base</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>kb:read</code></td><td>Xem Knowledge Base</td></tr>
+<tr><td><code>kb:create</code></td><td>Tạo KB mới</td></tr>
+<tr><td><code>kb:upload</code></td><td>Upload file vào KB</td></tr>
+<tr><td><code>kb:update</code></td><td>Chỉnh sửa KB</td></tr>
+<tr><td><code>kb:delete</code></td><td>Xóa KB</td></tr>
+<tr><td><code>kb:download</code></td><td>Download file từ KB</td></tr>
+</tbody>
+</table>
+
+<h3 id="pm-3-tool">3. Tool</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>tool:read</code></td><td>Xem Tool</td></tr>
+<tr><td><code>tool:create</code></td><td>Tạo Tool</td></tr>
+<tr><td><code>tool:update</code></td><td>Chỉnh sửa Tool</td></tr>
+<tr><td><code>tool:delete</code></td><td>Xóa Tool</td></tr>
+<tr><td><code>tool:call</code></td><td>Gọi / thực thi Tool</td></tr>
+</tbody>
+</table>
+
+<h3 id="pm-4-task">4. Task</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>task:read</code></td><td>Xem Task</td></tr>
+<tr><td><code>task:create</code></td><td>Tạo Task</td></tr>
+<tr><td><code>task:update</code></td><td>Chỉnh sửa Task</td></tr>
+<tr><td><code>task:delete</code></td><td>Xóa Task</td></tr>
+<tr><td><code>task:execute</code></td><td>Thực thi Task</td></tr>
+</tbody>
+</table>
+
+<h3 id="pm-5-evaluation">5. Evaluation</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>evaluation:read</code></td><td>Xem Evaluation</td></tr>
+<tr><td><code>evaluation:create</code></td><td>Tạo Evaluation</td></tr>
+<tr><td><code>evaluation:update</code></td><td>Chỉnh sửa Evaluation</td></tr>
+<tr><td><code>evaluation:delete</code></td><td>Xóa Evaluation</td></tr>
+<tr><td><code>evaluation:run</code></td><td>Chạy Evaluation</td></tr>
+</tbody>
+</table>
+
+<h3 id="pm-6-ui-component">6. UI Component</h3>
+<table>
+<thead><tr><th>Permission key</th><th>Mô tả</th></tr></thead>
+<tbody>
+<tr><td><code>ui_component_pr:read</code></td><td>Xem UI Component</td></tr>
+<tr><td><code>ui_component_pr:create</code></td><td>Tạo UI Component</td></tr>
+<tr><td><code>ui_component_pr:update</code></td><td>Chỉnh sửa UI Component</td></tr>
+<tr><td><code>ui_component_pr:delete</code></td><td>Xóa UI Component</td></tr>
+</tbody>
+</table>
+
+<h2 id="pm-notes">📌 Notes &amp; Open Questions</h2>
+<table>
+<thead><tr><th>#</th><th>Vấn đề</th><th>Chi tiết</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Permissions không cần phân quyền</td><td><code>message:trace</code> và <code>conversation_log:read</code> được requester đánh dấu là không cần đưa vào hệ thống phân quyền. Cần xác nhận: mặc định ai cũng thấy hay chỉ role nhất định?</td></tr>
+<tr><td>2</td><td>Module 6 vs Module 3 — UI Component</td><td>Module 6 (Project level) dùng key <code>ui_component_pr:*</code>; Module 3 (Platform level) dùng <code>ui_component_pl:*</code>. Đây là 2 khái niệm độc lập hay cùng 1 thứ?</td></tr>
+<tr><td>3</td><td>Tên <code>permission_group</code> trong Module 6 (Platform)</td><td>File gốc vẫn dùng tên cũ. Cần xác nhận với requester: có align thành <code>project_role</code> không?</td></tr>
+</tbody>
+</table>
+
+  </main>
+</div>
+
+<!-- RIGHT TOC -->
+<aside class="sidebar-right">
+  <div class="toc-title">Mục lục</div>
+  <ul class="toc-list" id="toc-list"></ul>
+</aside>
+
+<script>
+function makePH(src) {
+  const fname = src.split('/').pop();
+  const d = document.createElement('div');
+  d.className = 'img-placeholder';
+  d.innerHTML = '<div class="ph-icon">🖼</div><div class="ph-name">' + fname + '</div>';
+  return d;
+}
+
+// ── TOC Data — grouped by feature ──
+const TOC_BY_FEATURE = {
+  'action-log-prd': [
+    {"level":2,"id":"al-document-versions","text":"Document Versions"},
+    {"level":2,"id":"al-1-overview","text":"1. Overview"},
+    {"level":3,"id":"al-11-objective","text":"1.1 Objective"},
+    {"level":3,"id":"al-12-pham-vi-scope","text":"1.2 Phạm vi (Scope)"},
+    {"level":3,"id":"al-13-accessibility","text":"1.3 Accessibility"},
+    {"level":2,"id":"al-2-requirement","text":"2. Requirement"},
+    {"level":3,"id":"al-21-danh-sach-tong-quan","text":"2.1 Danh sách tổng quan"},
+    {"level":3,"id":"al-22-bot","text":"2.2 Tính năng Bot"},
+    {"level":3,"id":"al-23-kb","text":"2.3 Tính năng Knowledge Base"},
+    {"level":3,"id":"al-24-accessibility","text":"2.4 Tính năng Accessibility"}
+  ],
+  'rollout-prd': [
+    {"level":2,"id":"rollout-doc-versions","text":"Document Versions"},
+    {"level":2,"id":"rollout-1-overview","text":"1. Overview"},
+    {"level":3,"id":"rollout-11-objective","text":"1.1 Objective"},
+    {"level":3,"id":"rollout-12-scope","text":"1.2 Phạm vi (Scope)"},
+    {"level":3,"id":"rollout-13-accessibility","text":"1.3 Accessibility"},
+    {"level":2,"id":"rollout-2-requirement","text":"2. Requirement"},
+    {"level":3,"id":"rollout-21-tong-quan-flow","text":"2.1 Tổng quan flow"},
+    {"level":3,"id":"rollout-22-cau-truc-man-hinh","text":"2.2 Cấu trúc màn hình"},
+    {"level":3,"id":"rollout-23-list-version-table","text":"2.3 List Version Table"},
+    {"level":3,"id":"rollout-24-rollout-config","text":"2.4 Rollout Config"},
+    {"level":3,"id":"rollout-25-action-version","text":"2.5 Action — Version"},
+    {"level":3,"id":"rollout-26-action-segment","text":"2.6 Action — Segment"},
+    {"level":3,"id":"rollout-27-button-rollout","text":"2.7 Button Rollout & Popups"}
+  ],
+  'permission-control-prd': [
+    {"level":2,"id":"pc-document-versions","text":"Document Versions"},
+    {"level":2,"id":"pc-1-overview","text":"1. Overview"},
+    {"level":2,"id":"pc-2-pham-vi","text":"2. Phạm vi tính năng"},
+    {"level":2,"id":"pc-3-accessibility","text":"3. Accessibility Matrix"},
+    {"level":3,"id":"pc-31-platform-level","text":"3.1 Platform level"},
+    {"level":3,"id":"pc-32-project-level","text":"3.2 Project level"},
+    {"level":3,"id":"pc-34-access-pending","text":"3.4 Access Pending"},
+    {"level":2,"id":"pc-4-platform-level","text":"4. Platform Level"},
+    {"level":3,"id":"pc-41-tab-users","text":"4.1 Tab Users"},
+    {"level":3,"id":"pc-42-tab-platform-access","text":"4.2 Tab Platform Access"},
+    {"level":3,"id":"pc-43-tab-project-defaults","text":"4.3 Tab Project Defaults"},
+    {"level":2,"id":"pc-5-project-level","text":"5. Project Level"},
+    {"level":3,"id":"pc-51-tab-users","text":"5.1 Tab Users"},
+    {"level":3,"id":"pc-52-tab-project-access","text":"5.2 Tab Project Access"},
+    {"level":2,"id":"pc-6-create-screens","text":"6. Màn hình tạo Role"},
+    {"level":3,"id":"pc-61-platform-role","text":"6.1 Tạo Platform Role"},
+    {"level":3,"id":"pc-62-project-default-role","text":"6.2 Tạo Project Default Role"},
+    {"level":3,"id":"pc-63-permission-group","text":"6.3 Tạo Project Role"},
+    {"level":2,"id":"pc-7-edge-cases","text":"7. Edge Cases"},
+    {"level":2,"id":"pc-8-session-notification","text":"8. Session & Notification"},
+    {"level":2,"id":"pc-9-action-log","text":"9. Action Log"}
+  ],
+  'permission-metric': [
+    {"level":2,"id":"pm-platform-level","text":"🏢 Platform Level"},
+    {"level":3,"id":"pm-1-project","text":"1. Project"},
+    {"level":3,"id":"pm-2-dashboard","text":"2. Dashboard"},
+    {"level":3,"id":"pm-3-ui-management","text":"3. UI Component Management"},
+    {"level":3,"id":"pm-4-billing","text":"4. Billing"},
+    {"level":3,"id":"pm-5-action-log","text":"5. Action Log"},
+    {"level":3,"id":"pm-6-permission-control","text":"6. Permission Control"},
+    {"level":2,"id":"pm-project-level","text":"📁 Project Level"},
+    {"level":3,"id":"pm-1-bot","text":"1. Bot"},
+    {"level":3,"id":"pm-2-kb","text":"2. Knowledge Base"},
+    {"level":3,"id":"pm-3-tool","text":"3. Tool"},
+    {"level":3,"id":"pm-4-task","text":"4. Task"},
+    {"level":3,"id":"pm-5-evaluation","text":"5. Evaluation"},
+    {"level":3,"id":"pm-6-ui-component","text":"6. UI Component"},
+    {"level":2,"id":"pm-notes","text":"📌 Notes & Open Questions"}
+  ]
+};
+
+// ── Render TOC for a specific feature ──
+let currentFeatureKey = null;
+function renderTOC(featureKey) {
+  if (featureKey === currentFeatureKey) return;
+  currentFeatureKey = featureKey;
+  const tocList = document.getElementById('toc-list');
+  tocList.innerHTML = '';
+  const items = TOC_BY_FEATURE[featureKey] || [];
+  items.forEach(item => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + item.id;
+    a.className = 'toc-link level-' + item.level;
+    a.textContent = item.text;
+    li.appendChild(a);
+    tocList.appendChild(li);
+  });
+  updateTOC();
+}
+
+// ── Highlight TOC on scroll ──
+function updateTOC() {
+  const tocLinks = document.querySelectorAll('.toc-link');
+  if (!tocLinks.length) return;
+  const featureItems = TOC_BY_FEATURE[currentFeatureKey] || [];
+  const headingEls = featureItems.map(i => document.getElementById(i.id)).filter(Boolean);
+  let cur = headingEls[0];
+  headingEls.forEach(el => { if (el.getBoundingClientRect().top <= 100) cur = el; });
+  tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + (cur?.id || '')));
+}
+window.addEventListener('scroll', updateTOC, { passive: true });
+
+// ── Left sidebar nav: active state on scroll ──
+const NAV_SECTIONS = [
+  { navTarget: 'action-log-prd',         anchorId: 'action-log-prd' },
+  { navTarget: 'rollout-prd',            anchorId: 'rollout-prd' },
+  { navTarget: 'permission-control-prd', anchorId: 'permission-control-prd' },
+  { navTarget: 'permission-metric',      anchorId: 'permission-metric' }
+];
+const navItems = document.querySelectorAll('.nav-item[data-target]');
+
+function updateNav() {
+  let currentSection = NAV_SECTIONS[0].navTarget;
+  NAV_SECTIONS.forEach(s => {
+    const el = document.getElementById(s.anchorId);
+    if (el && el.getBoundingClientRect().top <= 120) currentSection = s.navTarget;
+  });
+  navItems.forEach(item => {
+    item.classList.toggle('active', item.dataset.target === currentSection);
+  });
+  renderTOC(currentSection);
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+// ── Left sidebar nav: click to scroll ──
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const target = document.getElementById(item.dataset.target);
+    if (target) {
+      currentFeatureKey = null; // force re-render
+      renderTOC(item.dataset.target);
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ── Convert first blockquote after h1 → meta line (for each h1) ──
+document.querySelectorAll('.main-content h1').forEach(h1 => {
+  const bq = h1.nextElementSibling;
+  if (bq && bq.tagName === 'BLOCKQUOTE') {
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    bq.querySelectorAll('p').forEach(p => {
+      const s = document.createElement('span');
+      s.textContent = p.textContent;
+      meta.appendChild(s);
+    });
+    bq.replaceWith(meta);
+  }
+});
+</script>
+</body>
+</html>
