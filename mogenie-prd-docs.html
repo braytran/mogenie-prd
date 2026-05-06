@@ -350,7 +350,7 @@ body {
   <div class="nav-section-label">Tính năng</div>
   <div class="nav-item" data-target="action-log-prd">Action Log<span class="badge">v0.4</span></div>
   <div class="nav-item" data-target="rollout-prd">Rollout by MoGenie<span class="badge">v0.3</span></div>
-  <div class="nav-item" data-target="permission-control-prd">Permission Control<span class="badge">v0.9</span></div>
+  <div class="nav-item" data-target="permission-control-prd">Permission Control<span class="badge">v1.0</span></div>
   <div class="nav-item" data-target="permission-metric">Permission Metric<span class="badge">ref</span></div>
   <div class="nav-item disabled">Bot Versioning<span class="badge soon">soon</span></div>
 </aside>
@@ -1242,8 +1242,8 @@ Last updated: 28/04/2026<br />
     ══════════════════════════════════════════════════ -->
     <h1 id="permission-control-prd">Permission Control — PRD</h1>
 <blockquote>
-<p>Version: v0.9<br />
-Last updated: 05/05/2026<br />
+<p>Version: v1.0<br />
+Last updated: 06/05/2026<br />
 📁 ~/Documents/Claude/projects/mogenie/permission-control-prd/</p>
 </blockquote>
 
@@ -1255,6 +1255,7 @@ Last updated: 05/05/2026<br />
 <tr><td>v0.4</td><td>TRAN BINH PHUONG</td><td>04/05/2026</td><td>Bổ sung Add user flow (Platform + Project); xác nhận Delete role behavior; làm rõ edge cases A4-A6; đổi "User" → "Project User" (Platform Tab Users); bổ sung Remove user action; điều chỉnh hiển thị tab Platform Access / Project Defaults / Project Access; thêm Default Permission Matrix (Section 3.3); cập nhật Add user validation (SSO first-login); cập nhật Session behavior → graceful degradation; confirm namespace separation</td></tr>
 <tr><td>v0.8</td><td>TRAN BINH PHUONG</td><td>05/05/2026</td><td>Fix Members column (4.3), tooltip disabled Delete (4.3/5.2), inconsistency session wording (4.1); làm rõ namespace uniqueness; thêm confirmation popup remove project member (5.1); thêm validation Platform membership; define leave project = self-remove; thêm edge cases D1/D2; Tab Project Access: 3 badge (default / custom by admin / custom); đổi "Permission Group" → "Project role"; đổi "Project User" → "Tenant User" (Platform role)</td></tr>
 <tr><td>v0.9</td><td>TRAN BINH PHUONG</td><td>05/05/2026</td><td>Thêm Section 3.4 — màn hình Access Pending cho user login SSO nhưng chưa được Admin phân quyền Platform</td></tr>
+<tr><td>v1.0</td><td>TRAN BINH PHUONG</td><td>06/05/2026</td><td>Loại LLM Providers ra khỏi permission scope (Super Admin only — không config được); thêm Search bar tại Tab Users (Platform &amp; Project level)</td></tr>
 </tbody>
 </table>
 
@@ -1266,7 +1267,7 @@ Last updated: 05/05/2026<br />
 <thead><tr><th>Level</th><th>Feature list</th></tr></thead>
 <tbody>
 <tr><td><strong>Platform</strong></td><td>Provider Management V2, UI Components, Dashboard, Action Log, Billing, Permission Control</td></tr>
-<tr><td><strong>Project</strong></td><td>Bot, Tasks, Knowledge Base, Tool Manager, UI Components, LLM Providers, Evaluation, Accessibility, Permission Control</td></tr>
+<tr><td><strong>Project</strong></td><td>Bot, Tasks, Knowledge Base, Tool Manager, UI Components, Evaluation, Accessibility, Permission Control</td></tr>
 </tbody>
 </table>
 
@@ -1315,7 +1316,6 @@ Last updated: 05/05/2026<br />
 <tr><td>Knowledge Base</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
 <tr><td>Tool Manager</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
 <tr><td>UI Components</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
-<tr><td>LLM Providers</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
 <tr><td>Evaluation</td><td>Read</td><td>Read + Export</td><td>Read + Export</td><td>Read</td></tr>
 <tr><td>Accessibility</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
 <tr><td>Permission Control</td><td>CRU <em>(no Delete)</em></td><td>CRUD</td><td>CRUD</td><td>Read</td></tr>
@@ -1324,6 +1324,7 @@ Last updated: 05/05/2026<br />
 <blockquote>
 <p><strong>Notes:</strong></p>
 <ul>
+<li><strong>LLM Providers</strong> không nằm trong permission scope — tính năng này chỉ dành riêng cho Super Admin (team MoGenie). Không hiển thị trong bất kỳ màn hình tạo/sửa role nào.</li>
 <li>Admin không có Delete ở project level là <strong>intentional</strong> — tránh Admin vô tình xóa asset của project đang production.</li>
 <li>Editor tạm thời có permission ngang Project Owner <em>(pending calibration — sẽ review trong sprint tiếp theo)</em>.</li>
 <li>KB Export: thuộc action Export, không phải Delete — Viewer <strong>không</strong> có quyền Export.</li>
@@ -1362,6 +1363,7 @@ Giao diện gồm <strong>3 tab</strong>: Users, Platform Access, Project Defaul
 
 <h3 id="pc-41-tab-users">4.1 Tab Users</h3>
 <p><img alt="Tab Users — Platform Level" src="permission-control-prd/assets/permission-control-platform-users.png" onerror="this.parentNode.replaceChild(makePH('permission-control-platform-users.png'),this)" /></p>
+<p><strong>Search:</strong> Thanh tìm kiếm theo Name hoặc Email — hiển thị phía trên bảng user list.</p>
 <p><strong>Cấu trúc danh sách:</strong></p>
 <table>
 <thead><tr><th>Field</th><th>Mô tả</th></tr></thead>
@@ -1493,6 +1495,7 @@ Giao diện gồm <strong>2 tab</strong>: Users, Project Access</p>
 
 <h3 id="pc-51-tab-users">5.1 Tab Users</h3>
 <p><img alt="Tab Users — Project Level" src="permission-control-prd/assets/permission-control-project-users.png" onerror="this.parentNode.replaceChild(makePH('permission-control-project-users.png'),this)" /></p>
+<p><strong>Search:</strong> Thanh tìm kiếm theo Name hoặc Email — hiển thị phía trên bảng member list.</p>
 <p><strong>Cấu trúc danh sách:</strong></p>
 <table>
 <thead><tr><th>Field</th><th>Mô tả</th></tr></thead>
@@ -1633,7 +1636,6 @@ Giao diện gồm <strong>2 tab</strong>: Users, Project Access</p>
 <tr><td>Knowledge Base</td><td>Read, Create, Update, Delete</td></tr>
 <tr><td>Tool Manager</td><td>Read, Create, Update, Delete</td></tr>
 <tr><td>UI Components</td><td>Read, Create, Update, Delete</td></tr>
-<tr><td>LLM Providers</td><td>Read, Create, Update, Delete</td></tr>
 <tr><td>Evaluation</td><td>Read, Export</td></tr>
 <tr><td>Accessibility</td><td>Read, Create, Update, Delete</td></tr>
 <tr><td>Permission Control</td><td>Read, Create, Update, Delete</td></tr>
